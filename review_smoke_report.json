@@ -45,20 +45,6 @@
       "persisted": true
     },
     {
-      "title": "高考未见于四级摸底",
-      "heading": "高考未见于四级摸底",
-      "badge": "高考未见于四级",
-      "count": 646,
-      "theme": "mono",
-      "overflow": 0,
-      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
-      "firstKey": "an",
-      "firstPressed": "false",
-      "path": "/gaokao-missing-cet4/",
-      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-gaokao-missing-cet4.png",
-      "persisted": true
-    },
-    {
       "title": "六级增量摸底",
       "heading": "六级增量摸底",
       "badge": "六级",

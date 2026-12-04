@@ -36,7 +36,7 @@ class GeneratedReviewPagesTest(unittest.TestCase):
         self.assertIn(f'"{storage_prefix}" + DATASET_VERSION', html)
         self.assertEqual(len({word["key"] for word in words}), count)
 
-    def test_five_pages_have_fixed_titles_and_counts(self) -> None:
+    def test_four_pages_have_fixed_titles_and_counts(self) -> None:
         self.assert_page(
             "index.html",
             title="中考基础摸底",
@@ -59,13 +59,6 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             storage_prefix="cipian-cet4-review:",
         )
         self.assert_page(
-            "gaokao-missing-cet4/index.html",
-            title="高考未见于四级摸底",
-            badge="高考未见于四级",
-            count=646,
-            storage_prefix="cipian-gaokao-missing-cet4-review:",
-        )
-        self.assert_page(
             "cet6/index.html",
             title="六级增量摸底",
             badge="六级",
@@ -76,7 +69,8 @@ class GeneratedReviewPagesTest(unittest.TestCase):
     def test_cet4_explanation_is_unambiguous_and_dataset_is_unchanged(self) -> None:
         html = (ROOT / "cet4" / "index.html").read_text(encoding="utf-8")
         self.assertIn(
-            "四级 5048 = 中考重叠 1431 + 高考增量重叠 1632 + 四级独有 1985",
+            "四级增量 1985 = 四级去重 5048 - 中考重叠 1431 - "
+            "高考增量与四级重叠 1632",
             html,
         )
         self.assertIn(
@@ -106,17 +100,15 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             html,
         )
 
-    def test_old_combined_page_is_not_deployed(self) -> None:
+    def test_redundant_review_pages_are_not_deployed(self) -> None:
         self.assertFalse((ROOT / "combined" / "index.html").exists())
+        self.assertFalse((ROOT / "gaokao-missing-cet4" / "index.html").exists())
 
     def test_manifests_match_page_counts(self) -> None:
         manifests = {
             "index.html": ROOT / "review_manifest.json",
             "gaokao/index.html": ROOT / "gaokao" / "review_manifest.json",
             "cet4/index.html": ROOT / "cet4" / "review_manifest.json",
-            "gaokao-missing-cet4/index.html": (
-                ROOT / "gaokao-missing-cet4" / "review_manifest.json"
-            ),
             "cet6/index.html": ROOT / "cet6" / "review_manifest.json",
         }
         for page, manifest_path in manifests.items():
