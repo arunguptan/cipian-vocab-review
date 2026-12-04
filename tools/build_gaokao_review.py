@@ -6,8 +6,6 @@ import io
 import json
 import urllib.parse
 from datetime import datetime, timezone
-from pathlib import Path
-
 import openpyxl
 
 from build_review import ROOT, fetch, normalize, render_html, sha256
@@ -127,14 +125,14 @@ def main() -> None:
         matched_entries=len(high_rows),
         dataset_hash=dataset_hash,
         dataset_version=DATASET_VERSION,
-        page_title="高考词汇摸底",
+        page_title="高考增量摸底",
         page_kind="高考",
         page_meta=(
             f"{len(high_rows)} 个高考大纲词目 · 去掉初中重叠后 "
             f"{len(review_words)} 个 · 点词立即保存"
         ),
         rule_text="点一下 = 不熟/模糊，加入复习；再点取消",
-        grid_label="高考词汇摸底列表",
+        grid_label="高考增量摸底列表",
         storage_namespace="cipian-gaokao-review:",
         search_placeholder="搜单词或词表行号",
         export_header="word\tsource_numbers\tstatus",

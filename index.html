@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>中考词汇摸底</title>
+  <title>中考基础摸底</title>
   <script>
     (() => {
       try {
@@ -123,6 +123,14 @@
     .exam-badge[data-exam="合并"] {
       color: #45514d;
       background: #e7ebe7;
+    }
+    .exam-badge[data-exam="四级"] {
+      color: #4f5638;
+      background: #eef0df;
+    }
+    .exam-badge[data-exam="高考未见于四级"] {
+      color: #5d3b62;
+      background: #f0e4f1;
     }
     .head-row {
       display: flex;
@@ -393,10 +401,10 @@
   <header class="page-head">
     <div class="context-row">
       <a class="back-home" href="https://emberbeacon60.github.io/cipian/#vocab" aria-label="返回词篇词库">← 词篇</a>
-      <span class="exam-badge" data-exam="中考">中考词汇</span>
+      <span class="exam-badge" data-exam="中考">中考</span>
     </div>
     <div class="head-row">
-      <h1>中考词汇摸底</h1>
+      <h1>中考基础摸底</h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">白底</button>
       <button class="export" id="export" type="button">导出高亮</button>
     </div>
@@ -426,14 +434,14 @@
     </div>
   </section>
 
-  <main id="grid" aria-label="中考词汇摸底列表"></main>
+  <main id="grid" aria-label="中考基础摸底列表"></main>
 
   <details class="tailnote">
     <summary>数据口径与来源</summary>
       <p>PDF《2026四级词汇闪过》共 5050 个词目；初中大纲词表 1544 行。按单词小写、压缩空格后精确匹配，命中 1433 个 PDF 词目，合并重复拼写后显示 1431 项。高亮只代表“稍生词、建议先保留”，不会修改原始 PDF。</p>
     <p>
       数据版本：junior-review-20261204-v1<br>
-      生成时间：2026-12-04T23:07:41+08:00<br>
+      生成时间：2026-12-04T23:57:24+08:00<br>
       数据 SHA-256：5826b9b0b2883f01a3818e6c7584632aa086d1dd48446deed30dc58da4589641
     </p>
   </details>
@@ -513,9 +521,10 @@
         button.type = "button";
         button.className = "word";
         button.dataset.key = item.key;
-        button.dataset.search = (item.display + " " + item.numbers.join(" ")).toLowerCase();
+        button.dataset.search = (item.display + " " + item.numbers.join(" ") + " " + (item.scope || "")).toLowerCase();
         button.textContent = item.display;
         button.title = "PDF \u7f16\u53f7 " + item.numbers.join(", ");
+        if (item.scope) button.title += " · " + item.scope;
         const isMarked = marked.has(item.key);
         button.setAttribute("aria-pressed", String(isMarked));
         button.setAttribute("aria-label", item.display + (isMarked ? "，已高亮" : "，未高亮"));

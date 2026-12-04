@@ -1,0 +1,26 @@
+{
+  "version": "gaokao-missing-cet4-review-20261204-v1",
+  "scopeVersion": "vocab-scope-20261204-v2",
+  "generatedAt": "2026-12-04T23:57:30+08:00",
+  "counts": {
+    "cet4Unique": 5048,
+    "juniorMatched": 1431,
+    "highIncremental": 2212,
+    "cet4Only": 1985,
+    "highMissingCet4": 646,
+    "juniorMissingCet4": 110,
+    "highMissingAndJunior": 66
+  },
+  "forbiddenMainEntryTotals": [
+    2675,
+    2858
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/lilinji/English/main/2.%E9%AB%98%E8%80%83/%E9%AB%98%E8%80%83%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87%E8%A1%A8.xlsx",
+    "entries": 3709,
+    "uniqueWords": 3628,
+    "sha256": "5c29c4b367ceadd65a9aaf78e83f372c30609a6267d9b3009f1cdfff281ed942"
+  },
+  "uniqueReviewWords": 646,
+  "datasetSha256": "d658ba84d33676620a3f364ec71c8faea4e5bf0fada4e738eef7d85bd43b4be4"
+}

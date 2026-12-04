@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>高考未见于四级摸底</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cipian-review-theme");
+        const theme = saved === "warm" ? "warm" : "mono";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "mono" ? "#ffffff" : "#f4f1e8";
+      } catch (_) {
+        document.documentElement.dataset.theme = "mono";
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    [data-theme="mono"] {
+      --paper: #ffffff;
+      --panel: rgba(255, 255, 255, .97);
+      --ink: #111111;
+      --muted: #666666;
+      --line: #d7d7d7;
+      --accent: #111111;
+      --accent-soft: #f0f0f0;
+      --grid-line: rgba(0, 0, 0, .018);
+      --filter-bg: #f1f1f1;
+      --filter-active: #ffffff;
+      --search-bg: #ffffff;
+      --word-bg: #ffffff;
+      --notice-bg: #f5f5f5;
+      --notice-ink: #222222;
+      --marker: #ffe36d;
+      --marker-deep: #dbb900;
+      --danger: #a44738;
+    }
+    [data-theme="warm"] {
+      --paper: #f6f3ea;
+      --panel: rgba(250, 248, 241, .96);
+      --ink: #202722;
+      --muted: #727970;
+      --line: #d8d3c6;
+      --accent: #315f50;
+      --accent-soft: #dce8df;
+      --grid-line: rgba(49, 95, 80, .025);
+      --filter-bg: #e9e5da;
+      --filter-active: #ffffff;
+      --search-bg: #fffdf8;
+      --word-bg: rgba(255, 253, 247, .76);
+      --notice-bg: #fff9d8;
+      --notice-ink: #5f5314;
+      --marker: #ffe36d;
+      --marker-deep: #dbb900;
+      --danger: #a44738;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 28px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", sans-serif;
+      font-size: 13px;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page-head {
+      padding: calc(12px + env(safe-area-inset-top)) 12px 7px;
+    }
+    .context-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 4px 9px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--filter-active);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-home:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .exam-badge[data-exam="高考"] {
+      color: #244b64;
+      background: #e2edf2;
+    }
+    .exam-badge[data-exam="中考"] {
+      color: #874b34;
+      background: #f4dfd5;
+    }
+    .exam-badge[data-exam="合并"] {
+      color: #45514d;
+      background: #e7ebe7;
+    }
+    .exam-badge[data-exam="四级"] {
+      color: #4f5638;
+      background: #eef0df;
+    }
+    .exam-badge[data-exam="高考未见于四级"] {
+      color: #5d3b62;
+      background: #f0e4f1;
+    }
+    .head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 {
+      flex: 1;
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .export {
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .theme-toggle {
+      flex: 0 0 auto;
+      min-width: 43px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--filter-active);
+      color: var(--ink);
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .meta {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 4px 8px 4px 5px;
+      border-radius: 7px;
+      background: var(--notice-bg);
+      color: var(--notice-ink);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .rule-swatch {
+      width: 20px;
+      height: 12px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, transparent 28%, var(--marker) 28% 85%, transparent 85%);
+      transform: rotate(-2deg);
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 7px 8px 8px;
+      background: var(--panel);
+      border-top: 1px solid rgba(216, 211, 198, .72);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 5px 18px rgba(42, 52, 45, .07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--filter-bg);
+    }
+    .filter {
+      min-height: 30px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #5c625b;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter[aria-selected="true"] {
+      background: var(--filter-active);
+      color: var(--ink);
+      box-shadow: 0 1px 5px rgba(33, 42, 36, .12);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    #search {
+      width: 100%;
+      height: 31px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--search-bg);
+      color: var(--ink);
+      outline: none;
+      padding: 0 32px 0 9px;
+      font-size: 12px;
+    }
+    #search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(49, 95, 80, .12);
+    }
+    #clear-search {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 25px;
+      height: 25px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 17px;
+      cursor: pointer;
+      visibility: hidden;
+    }
+    #clear-search.visible { visibility: visible; }
+    #save-state {
+      flex: 0 0 auto;
+      min-width: 82px;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #save-state.saved { color: var(--accent); }
+    #save-state.error { color: var(--danger); }
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    #visible-count { font-weight: 700; color: #495049; }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0;
+      padding: 7px 7px calc(24px + env(safe-area-inset-bottom));
+      list-style: none;
+    }
+    .word {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 32px;
+      padding: 4px 3px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--word-bg);
+      color: var(--ink);
+      font-size: clamp(10px, 3.05vw, 12.5px);
+      line-height: 1.05;
+      letter-spacing: -.012em;
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .word:active { transform: scale(.97); }
+    .word[aria-pressed="true"] {
+      border-color: var(--marker-deep);
+      background:
+        linear-gradient(177deg, transparent 13%, rgba(255, 227, 109, .94) 13% 88%, transparent 88%),
+        #fffdf5;
+      color: #211e0a;
+      font-weight: 750;
+      box-shadow: 0 1px 0 rgba(120, 91, 0, .16);
+    }
+    .word[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #b99200;
+    }
+    .word.hidden { display: none; }
+    .tailnote {
+      margin: 0 8px calc(26px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--word-bg);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .tailnote summary {
+      padding: 8px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #555b55;
+    }
+    .tailnote p {
+      margin: 0;
+      padding: 0 10px 9px;
+      line-height: 1.55;
+    }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
+      max-width: calc(100vw - 30px);
+      transform: translate(-50%, 14px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 39, 34, .92);
+      color: #fff;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 620px) {
+      .page-head, .toolbar { padding-left: 16px; padding-right: 16px; }
+      h1 { font-size: 22px; }
+      #grid {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 5px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .word { min-height: 34px; font-size: 12px; }
+    }
+    @media (max-width: 350px) {
+      h1 { font-size: 16px; }
+      .word { font-size: 9.5px; min-height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+      #toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <div class="context-row">
+      <a class="back-home" href="https://emberbeacon60.github.io/cipian/#vocab" aria-label="返回词篇词库">← 词篇</a>
+      <span class="exam-badge" data-exam="高考未见于四级">高考未见于四级</span>
+    </div>
+    <div class="head-row">
+      <h1>高考未见于四级摸底</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">白底</button>
+      <button class="export" id="export" type="button">导出高亮</button>
+    </div>
+    <p class="meta">646 个高考大纲词未见于四级闪过 · 保留 66 个中考重叠词 · 点词立即保存</p>
+    <div class="rule" aria-label="使用说明">
+      <span class="rule-swatch" aria-hidden="true"></span>
+      <span>点一下 = 不熟/模糊，加入复习；再点取消</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="筛选和搜索">
+    <div class="filters" role="tablist" aria-label="词条筛选">
+      <button class="filter" type="button" role="tab" aria-selected="true" data-filter="all">全部 <span data-count="all"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="marked">已高亮 <span data-count="marked"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="unmarked">未标记 <span data-count="unmarked"></span></button>
+    </div>
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="搜高考单词、行号或来源">
+        <button id="clear-search" type="button" aria-label="清空搜索">×</button>
+      </div>
+      <output id="save-state" aria-live="polite">本机保存</output>
+    </div>
+    <div class="summary">
+      <span id="visible-count"></span>
+      <span>黄色高亮已实时写入本机</span>
+    </div>
+  </section>
+
+  <main id="grid" aria-label="高考未见于四级摸底列表"></main>
+
+  <details class="tailnote">
+    <summary>数据口径与来源</summary>
+      <p>高考英语大纲词汇表共 3709 个词目，合并重复拼写后为 3628 个唯一词。</p>
+      <p>其中 646 个唯一词未见于四级闪过。646 个词中有 66 个同时属于中考大纲，本页全部保留，不能缩成 580。</p>
+      <p>中考未见于四级的 110 个词只做审计，不进入本页；本页也不使用 690 并集、2675 或 2858 作为总数。</p>
+      <p>高亮只代表“不熟或模糊、加入后续复习”，不会修改原始词表。</p>
+    <p>
+      数据版本：gaokao-missing-cet4-review-20261204-v1<br>
+      生成时间：2026-12-04T23:57:30+08:00<br>
+      数据 SHA-256：d658ba84d33676620a3f364ec71c8faea4e5bf0fada4e738eef7d85bd43b4be4
+    </p>
+  </details>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DATASET_VERSION = "gaokao-missing-cet4-review-20261204-v1";
+    const THEME_KEY = "cipian-review-theme";
+    const WORDS = [{"key":"an","display":"an","variants":["an"],"numbers":["H3"]},{"key":"abnormal","display":"abnormal","variants":["abnormal"],"numbers":["H7"]},{"key":"abortion","display":"abortion","variants":["abortion"],"numbers":["H10"]},{"key":"abrupt","display":"abrupt","variants":["abrupt"],"numbers":["H14"]},{"key":"accountant","display":"accountant","variants":["accountant"],"numbers":["H35"]},{"key":"accustomed","display":"accustomed","variants":["accustomed"],"numbers":["H40"]},{"key":"acquisition","display":"acquisition","variants":["acquisition"],"numbers":["H48"]},{"key":"ad","display":"ad / AD","variants":["ad","AD"],"numbers":["H59","H61"]},{"key":"advertisement","display":"advertisement","variants":["advertisement"],"numbers":["H60","H85"]},{"key":"adaptation","display":"adaptation","variants":["adaptation"],"numbers":["H63"]},{"key":"addicted","display":"addicted","variants":["addicted"],"numbers":["H65"]},{"key":"admirable","display":"admirable","variants":["admirable"],"numbers":["H72"]},{"key":"admission","display":"admission","variants":["admission"],"numbers":["H74"]},{"key":"adolescence","display":"adolescence","variants":["adolescence"],"numbers":["H76"]},{"key":"adore","display":"adore","variants":["adore"],"numbers":["H79"]},{"key":"africa","display":"Africa","variants":["Africa"],"numbers":["H94"]},{"key":"african","display":"African","variants":["African"],"numbers":["H95"]},{"key":"afterward","display":"afterward","variants":["afterward"],"numbers":["H98"]},{"key":"agricultural","display":"agricultural","variants":["agricultural"],"numbers":["H110"]},{"key":"airmail","display":"airmail","variants":["airmail"],"numbers":["H119"]},{"key":"airspace","display":"airspace","variants":["airspace"],"numbers":["H122"]},{"key":"alcoholic","display":"alcoholic","variants":["alcoholic"],"numbers":["H126"]},{"key":"allergic","display":"allergic","variants":["allergic"],"numbers":["H131"]},{"key":"allocate","display":"allocate","variants":["allocate"],"numbers":["H133"]},{"key":"a.m.","display":"a.m. / A.M.","variants":["a.m.","A.M."],"numbers":["H152","H153"]},{"key":"ambassadress","display":"ambassadress","variants":["ambassadress"],"numbers":["H159"]},{"key":"ambiguous","display":"ambiguous","variants":["ambiguous"],"numbers":["H160"]},{"key":"america","display":"America","variants":["America"],"numbers":["H163"]},{"key":"amusement","display":"amusement","variants":["amusement"],"numbers":["H168"]},{"key":"analyze","display":"analyze","variants":["analyze"],"numbers":["H169"]},{"key":"anecdote","display":"anecdote","variants":["anecdote"],"numbers":["H175"]},{"key":"antarctic","display":"Antarctic","variants":["Antarctic"],"numbers":["H188"]},{"key":"anyone","display":"anyone","variants":["anyone"],"numbers":["H195"]},{"key":"appendix","display":"appendix","variants":["appendix"],"numbers":["H207"]},{"key":"apron","display":"apron","variants":["apron"],"numbers":["H223"]},{"key":"arch","display":"arch","variants":["arch"],"numbers":["H225"]},{"key":"are","display":"are","variants":["are"],"numbers":["H229","H365"]},{"key":"arose","display":"arose","variants":["arose"],"numbers":["H234"]},{"key":"arisen","display":"arisen","variants":["arisen"],"numbers":["H235"]},{"key":"armchair","display":"armchair","variants":["armchair"],"numbers":["H238"]},{"key":"arrangement","display":"arrangement","variants":["arrangement"],"numbers":["H242"]},{"key":"arrival","display":"arrival","variants":["arrival"],"numbers":["H244"]},{"key":"asia","display":"Asia","variants":["Asia"],"numbers":["H254"]},{"key":"asian","display":"Asian","variants":["Asian"],"numbers":["H255"]},{"key":"assessment","display":"assessment","variants":["assessment"],"numbers":["H261"]},{"key":"astronomer","display":"astronomer","variants":["astronomer"],"numbers":["H271"]},{"key":"athletic","display":"athletic","variants":["athletic"],"numbers":["H275"]},{"key":"atlantic","display":"Atlantic","variants":["Atlantic"],"numbers":["H276"]},{"key":"awoke","display":"awoke","variants":["awoke"],"numbers":["H302"]},{"key":"awoken","display":"awoken","variants":["awoken"],"numbers":["H303"]},{"key":"bacterium","display":"bacterium","variants":["bacterium"],"numbers":["H317"]},{"key":"bakery","display":"bakery","variants":["bakery"],"numbers":["H324"]},{"key":"barbershop","display":"barbershop","variants":["barbershop"],"numbers":["H339"]},{"key":"bathtub","display":"bathtub","variants":["bathtub"],"numbers":["H356"]},{"key":"bc","display":"BC","variants":["BC"],"numbers":["H360"]},{"key":"before christ","display":"before Christ","variants":["before Christ"],"numbers":["H361"]},{"key":"is","display":"is","variants":["is"],"numbers":["H364","H1746"]},{"key":"was","display":"was","variants":["was"],"numbers":["H366"]},{"key":"were","display":"were","variants":["were"],"numbers":["H367"]},{"key":"been","display":"been","variants":["been"],"numbers":["H369"]},{"key":"bean curd","display":"bean curd","variants":["bean curd"],"numbers":["H372"]},{"key":"tofu","display":"tofu","variants":["tofu"],"numbers":["H373"]},{"key":"beaten","display":"beaten","variants":["beaten"],"numbers":["H378"]},{"key":"became","display":"became","variants":["became"],"numbers":["H383"]},{"key":"bedding","display":"bedding","variants":["bedding"],"numbers":["H385"]},{"key":"bedroom","display":"bedroom","variants":["bedroom"],"numbers":["H386"]},{"key":"began","display":"began","variants":["began"],"numbers":["H393"]},{"key":"begun","display":"begun","variants":["begun"],"numbers":["H394"]},{"key":"behavior","display":"behavior","variants":["behavior"],"numbers":["H398"]},{"key":"bent","display":"bent","variants":["bent"],"numbers":["H414","H415","H416"]},{"key":"bike","display":"bike","variants":["bike"],"numbers":["H425"]},{"key":"bingo","display":"bingo","variants":["bingo"],"numbers":["H427"]},{"key":"birthplace","display":"birthplace","variants":["birthplace"],"numbers":["H434"]},{"key":"bishop","display":"bishop","variants":["bishop"],"numbers":["H436"]},{"key":"bitten","display":"bitten","variants":["bitten"],"numbers":["H440"]},{"key":"blew","display":"blew","variants":["blew"],"numbers":["H454"]},{"key":"blown","display":"blown","variants":["blown"],"numbers":["H455"]},{"key":"bored","display":"bored","variants":["bored"],"numbers":["H470"]},{"key":"botanical","display":"botanical","variants":["botanical"],"numbers":["H475"]},{"key":"botany","display":"botany","variants":["botany"],"numbers":["H476"]},{"key":"bowling","display":"bowling","variants":["bowling"],"numbers":["H486"]},{"key":"boycott","display":"boycott","variants":["boycott"],"numbers":["H490"]},{"key":"bravery","display":"bravery","variants":["bravery"],"numbers":["H496"]},{"key":"broken","display":"broken","variants":["broken"],"numbers":["H500","H520"]},{"key":"breathless","display":"breathless","variants":["breathless"],"numbers":["H506"]},{"key":"brewery","display":"brewery","variants":["brewery"],"numbers":["H507"]},{"key":"brought","display":"brought","variants":["brought"],"numbers":["H516"]},{"key":"buddhism","display":"Buddhism","variants":["Buddhism"],"numbers":["H526"]},{"key":"built","display":"built","variants":["built"],"numbers":["H530","H531"]},{"key":"bungalow","display":"bungalow","variants":["bungalow"],"numbers":["H534"]},{"key":"bureaucratic","display":"bureaucratic","variants":["bureaucratic"],"numbers":["H536"]},{"key":"burglar","display":"burglar","variants":["burglar"],"numbers":["H537"]},{"key":"burned","display":"burned","variants":["burned"],"numbers":["H539","H540"]},{"key":"burnt","display":"burnt","variants":["burnt"],"numbers":["H541","H542"]},{"key":"businesswoman","display":"businesswoman","variants":["businesswoman"],"numbers":["H549"]},{"key":"bought","display":"bought","variants":["bought"],"numbers":["H557"]},{"key":"bye","display":"bye","variants":["bye"],"numbers":["H559"]},{"key":"café","display":"café","variants":["café"],"numbers":["H562"]},{"key":"capsule","display":"capsule","variants":["capsule"],"numbers":["H583"]},{"key":"caption","display":"caption","variants":["caption"],"numbers":["H585"]},{"key":"carve","display":"carve","variants":["carve"],"numbers":["H599"]},{"key":"cassette","display":"cassette","variants":["cassette"],"numbers":["H602"]},{"key":"catalogue","display":"catalogue","variants":["catalogue"],"numbers":["H610"]},{"key":"catastrophe","display":"catastrophe","variants":["catastrophe"],"numbers":["H611"]},{"key":"caught","display":"caught","variants":["caught"],"numbers":["H613","H614"]},{"key":"cd","display":"CD","variants":["CD"],"numbers":["H623"]},{"key":"compact disk","display":"compact disk","variants":["compact disk"],"numbers":["H624"]},{"key":"celebration","display":"celebration","variants":["celebration"],"numbers":["H627"]},{"key":"centimeter","display":"centimeter","variants":["centimeter"],"numbers":["H632"]},{"key":"center","display":"center","variants":["center"],"numbers":["H635"]},{"key":"chairwoman","display":"chairwoman","variants":["chairwoman"],"numbers":["H643"]},{"key":"challenging","display":"challenging","variants":["challenging"],"numbers":["H646"]},{"key":"changeable","display":"changeable","variants":["changeable"],"numbers":["H650"]},{"key":"chant","display":"chant","variants":["chant"],"numbers":["H652"]},{"key":"cheerful","display":"cheerful","variants":["cheerful"],"numbers":["H665"]},{"key":"cheers","display":"cheers","variants":["cheers"],"numbers":["H666"]},{"key":"chemist","display":"chemist","variants":["chemist"],"numbers":["H670"]},{"key":"cheque","display":"cheque","variants":["cheque"],"numbers":["H672"]},{"key":"children","display":"children","variants":["children"],"numbers":["H679"]},{"key":"childhood","display":"childhood","variants":["childhood"],"numbers":["H680"]},{"key":"choir","display":"choir","variants":["choir"],"numbers":["H683"]},{"key":"chose","display":"chose","variants":["chose"],"numbers":["H686"]},{"key":"chosen","display":"chosen","variants":["chosen"],"numbers":["H687"]},{"key":"chopsticks","display":"chopsticks","variants":["chopsticks"],"numbers":["H688"]},{"key":"christian","display":"Christian","variants":["Christian"],"numbers":["H690"]},{"key":"circus","display":"circus","variants":["circus"],"numbers":["H700"]},{"key":"cleaner","display":"cleaner","variants":["cleaner"],"numbers":["H716"]},{"key":"coincidence","display":"coincidence","variants":["coincidence"],"numbers":["H741"]},{"key":"coke","display":"coke","variants":["coke"],"numbers":["H742"]},{"key":"collision","display":"collision","variants":["collision"],"numbers":["H749"]},{"key":"color","display":"color","variants":["color"],"numbers":["H750"]},{"key":"communism","display":"communism","variants":["communism"],"numbers":["H767"]},{"key":"communist","display":"communist","variants":["communist"],"numbers":["H768"]},{"key":"competence","display":"competence","variants":["competence"],"numbers":["H775"]},{"key":"comprehension","display":"comprehension","variants":["comprehension"],"numbers":["H781"]},{"key":"computer","display":"computer","variants":["computer"],"numbers":["H784"]},{"key":"conductor","display":"conductor","variants":["conductor"],"numbers":["H795"]},{"key":"confidential","display":"confidential","variants":["confidential"],"numbers":["H798"]},{"key":"conservation","display":"conservation","variants":["conservation"],"numbers":["H809"]},{"key":"consideration","display":"consideration","variants":["consideration"],"numbers":["H813"]},{"key":"contradictory","display":"contradictory","variants":["contradictory"],"numbers":["H829"]},{"key":"correction","display":"correction","variants":["correction"],"numbers":["H850"]},{"key":"cosy","display":"cosy","variants":["cosy"],"numbers":["H854"]},{"key":"cozy","display":"cozy","variants":["cozy"],"numbers":["H855"]},{"key":"crayon","display":"crayon","variants":["crayon"],"numbers":["H874"]},{"key":"criteria","display":"criteria","variants":["criteria"],"numbers":["H884"]},{"key":"crossroads","display":"crossroads","variants":["crossroads"],"numbers":["H888"]},{"key":"cubic","display":"cubic","variants":["cubic"],"numbers":["H893"]},{"key":"cuisine","display":"cuisine","variants":["cuisine"],"numbers":["H894"]},{"key":"cyclist","display":"cyclist","variants":["cyclist"],"numbers":["H911"]},{"key":"daddy","display":"daddy","variants":["daddy"],"numbers":["H913"]},{"key":"decoration","display":"decoration","variants":["decoration"],"numbers":["H945"]},{"key":"defence","display":"defence","variants":["defence"],"numbers":["H951"]},{"key":"deliberately","display":"deliberately","variants":["deliberately"],"numbers":["H957"]},{"key":"delighted","display":"delighted","variants":["delighted"],"numbers":["H961"]},{"key":"departure","display":"departure","variants":["departure"],"numbers":["H966"]},{"key":"detective","display":"detective","variants":["detective"],"numbers":["H981"]},{"key":"devotion","display":"devotion","variants":["devotion"],"numbers":["H986"]},{"key":"dialog","display":"dialog","variants":["dialog"],"numbers":["H989"]},{"key":"dictation","display":"dictation","variants":["dictation"],"numbers":["H993"]},{"key":"different","display":"different","variants":["different"],"numbers":["H999"]},{"key":"dinosaur","display":"dinosaur","variants":["dinosaur"],"numbers":["H1009"]},{"key":"directory","display":"directory","variants":["directory"],"numbers":["H1016"]},{"key":"disability","display":"disability","variants":["disability"],"numbers":["H1018"]},{"key":"disadvantage","display":"disadvantage","variants":["disadvantage"],"numbers":["H1020"]},{"key":"disagreement","display":"disagreement","variants":["disagreement"],"numbers":["H1022"]},{"key":"disappointed","display":"disappointed","variants":["disappointed"],"numbers":["H1025"]},{"key":"distinction","display":"distinction","variants":["distinction"],"numbers":["H1042"]},{"key":"disturbing","display":"disturbing","variants":["disturbing"],"numbers":["H1047"]},{"key":"division","display":"division","variants":["division"],"numbers":["H1051"]},{"key":"dorm","display":"dorm","variants":["dorm"],"numbers":["H1063"]},{"key":"dr.","display":"Dr.","variants":["Dr."],"numbers":["H1072"]},{"key":"drew","display":"drew","variants":["drew"],"numbers":["H1077"]},{"key":"drawn","display":"drawn","variants":["drawn"],"numbers":["H1078"]},{"key":"drawback","display":"drawback","variants":["drawback"],"numbers":["H1079"]},{"key":"dreamed","display":"dreamed","variants":["dreamed"],"numbers":["H1082"]},{"key":"dreamt","display":"dreamt","variants":["dreamt"],"numbers":["H1083"]},{"key":"drank","display":"drank","variants":["drank"],"numbers":["H1087"]},{"key":"drove","display":"drove","variants":["drove"],"numbers":["H1090"]},{"key":"driven","display":"driven","variants":["driven"],"numbers":["H1091"]},{"key":"dumpling","display":"dumpling","variants":["dumpling"],"numbers":["H1101"]},{"key":"dustbin","display":"dustbin","variants":["dustbin"],"numbers":["H1105"]},{"key":"dusty","display":"dusty","variants":["dusty"],"numbers":["H1106"]},{"key":"dvd","display":"DVD","variants":["DVD"],"numbers":["H1108"]},{"key":"digital versatile disk","display":"digital versatile disk","variants":["digital versatile disk"],"numbers":["H1109"]},{"key":"easter","display":"Easter","variants":["Easter"],"numbers":["H1120"]},{"key":"ate","display":"ate","variants":["ate"],"numbers":["H1124"]},{"key":"eaten","display":"eaten","variants":["eaten"],"numbers":["H1125"]},{"key":"edition","display":"edition","variants":["edition"],"numbers":["H1128"]},{"key":"editor","display":"editor","variants":["editor"],"numbers":["H1129"]},{"key":"electrical","display":"electrical","variants":["electrical"],"numbers":["H1141"]},{"key":"e-mail","display":"e-mail","variants":["e-mail"],"numbers":["H1147"]},{"key":"enquiry","display":"enquiry","variants":["enquiry"],"numbers":["H1168"]},{"key":"erupt","display":"erupt","variants":["erupt"],"numbers":["H1185"]},{"key":"europe","display":"Europe","variants":["Europe"],"numbers":["H1189"]},{"key":"european","display":"European","variants":["European"],"numbers":["H1190"]},{"key":"exam","display":"exam","variants":["exam"],"numbers":["H1208"]},{"key":"extension","display":"extension","variants":["extension"],"numbers":["H1238"]},{"key":"facial","display":"facial","variants":["facial"],"numbers":["H1245"]},{"key":"failure","display":"failure","variants":["failure"],"numbers":["H1250"]},{"key":"fancied","display":"fancied","variants":["fancied"],"numbers":["H1261","H1262"]},{"key":"fantastic","display":"fantastic","variants":["fantastic"],"numbers":["H1263"]},{"key":"farthest","display":"farthest","variants":["farthest"],"numbers":["H1268"]},{"key":"furthest","display":"furthest","variants":["furthest"],"numbers":["H1269"]},{"key":"favor","display":"favor","variants":["favor"],"numbers":["H1278"]},{"key":"favorite","display":"favorite","variants":["favorite"],"numbers":["H1280"]},{"key":"feast","display":"feast","variants":["feast"],"numbers":["H1284"]},{"key":"fiber","display":"fiber","variants":["fiber"],"numbers":["H1300"]},{"key":"fought","display":"fought","variants":["fought"],"numbers":["H1305","H1306"]},{"key":"fingernail","display":"fingernail","variants":["fingernail"],"numbers":["H1317"]},{"key":"flashlight","display":"flashlight","variants":["flashlight"],"numbers":["H1330"]},{"key":"flew","display":"flew","variants":["flew"],"numbers":["H1346"]},{"key":"flown","display":"flown","variants":["flown"],"numbers":["H1347"]},{"key":"foggy","display":"foggy","variants":["foggy"],"numbers":["H1350"]},{"key":"foolish","display":"foolish","variants":["foolish"],"numbers":["H1357"]},{"key":"forbade","display":"forbade","variants":["forbade"],"numbers":["H1362"]},{"key":"forbidden","display":"forbidden","variants":["forbidden"],"numbers":["H1363"]},{"key":"foresaw","display":"foresaw","variants":["foresaw"],"numbers":["H1370"]},{"key":"foreseen","display":"foreseen","variants":["foreseen"],"numbers":["H1371"]},{"key":"forgot","display":"forgot","variants":["forgot"],"numbers":["H1375"]},{"key":"forgotten","display":"forgotten","variants":["forgotten"],"numbers":["H1376"]},{"key":"forgetful","display":"forgetful","variants":["forgetful"],"numbers":["H1377"]},{"key":"forgave","display":"forgave","variants":["forgave"],"numbers":["H1379"]},{"key":"forgiven","display":"forgiven","variants":["forgiven"],"numbers":["H1380"]},{"key":"fortnight","display":"fortnight","variants":["fortnight"],"numbers":["H1385"]},{"key":"fortunate","display":"fortunate","variants":["fortunate"],"numbers":["H1386"]},{"key":"forwards","display":"forwards","variants":["forwards"],"numbers":["H1389"]},{"key":"fragile","display":"fragile","variants":["fragile"],"numbers":["H1393"]},{"key":"fragrant","display":"fragrant","variants":["fragrant"],"numbers":["H1394"]},{"key":"franc","display":"franc","variants":["franc"],"numbers":["H1396"]},{"key":"froze","display":"froze","variants":["froze"],"numbers":["H1401"]},{"key":"frozen","display":"frozen","variants":["frozen"],"numbers":["H1402"]},{"key":"freezing","display":"freezing","variants":["freezing"],"numbers":["H1403"]},{"key":"friction","display":"friction","variants":["friction"],"numbers":["H1406"]},{"key":"fridge","display":"fridge","variants":["fridge"],"numbers":["H1407","H2626"]},{"key":"frighten","display":"frighten","variants":["frighten"],"numbers":["H1412"]},{"key":"funeral","display":"funeral","variants":["funeral"],"numbers":["H1425"]},{"key":"furnished","display":"furnished","variants":["furnished"],"numbers":["H1428"]},{"key":"garlic","display":"garlic","variants":["garlic"],"numbers":["H1438"]},{"key":"got","display":"got","variants":["got"],"numbers":["H1453","H1454"]},{"key":"giraffe","display":"giraffe","variants":["giraffe"],"numbers":["H1457"]},{"key":"gave","display":"gave","variants":["gave"],"numbers":["H1460"]},{"key":"glare","display":"glare","variants":["glare"],"numbers":["H1464"]},{"key":"went","display":"went","variants":["went"],"numbers":["H1471"]},{"key":"gone","display":"gone","variants":["gone"],"numbers":["H1472"]},{"key":"geese","display":"geese","variants":["geese"],"numbers":["H1482"]},{"key":"gramme","display":"gramme","variants":["gramme"],"numbers":["H1491"]},{"key":"grandpa","display":"grandpa","variants":["grandpa"],"numbers":["H1497"]},{"key":"grandma","display":"grandma","variants":["grandma"],"numbers":["H1499"]},{"key":"granny","display":"granny","variants":["granny"],"numbers":["H1502"]},{"key":"greedy","display":"greedy","variants":["greedy"],"numbers":["H1510"]},{"key":"greengrocer","display":"greengrocer","variants":["greengrocer"],"numbers":["H1512"]},{"key":"greeting","display":"greeting","variants":["greeting"],"numbers":["H1514"]},{"key":"grey","display":"grey","variants":["grey"],"numbers":["H1515"]},{"key":"grill","display":"grill","variants":["grill"],"numbers":["H1517"]},{"key":"groceries","display":"groceries","variants":["groceries"],"numbers":["H1519"]},{"key":"grew","display":"grew","variants":["grew"],"numbers":["H1523"]},{"key":"grown","display":"grown","variants":["grown"],"numbers":["H1524"]},{"key":"guilty","display":"guilty","variants":["guilty"],"numbers":["H1532"]},{"key":"gym","display":"gym","variants":["gym"],"numbers":["H1535"]},{"key":"gymnastics","display":"gymnastics","variants":["gymnastics"],"numbers":["H1537"]},{"key":"haircut","display":"haircut","variants":["haircut"],"numbers":["H1540"]},{"key":"handbag","display":"handbag","variants":["handbag"],"numbers":["H1547"]},{"key":"handkerchief","display":"handkerchief","variants":["handkerchief"],"numbers":["H1549"]},{"key":"hanged","display":"hanged","variants":["hanged"],"numbers":["H1555","H1556"]},{"key":"hung","display":"hung","variants":["hung"],"numbers":["H1557"]},{"key":"harbour","display":"harbour","variants":["harbour"],"numbers":["H1562"]},{"key":"hardship","display":"hardship","variants":["hardship"],"numbers":["H1565"]},{"key":"hardworking","display":"hardworking","variants":["hardworking"],"numbers":["H1566"]},{"key":"has","display":"has","variants":["has"],"numbers":["H1575"]},{"key":"had","display":"had","variants":["had"],"numbers":["H1576"]},{"key":"headmistress","display":"headmistress","variants":["headmistress"],"numbers":["H1582"]},{"key":"heard","display":"heard","variants":["heard"],"numbers":["H1586"]},{"key":"helmet","display":"helmet","variants":["helmet"],"numbers":["H1596"]},{"key":"herb","display":"herb","variants":["herb"],"numbers":["H1601"]},{"key":"hid","display":"hid","variants":["hid"],"numbers":["H1608"]},{"key":"hidden","display":"hidden","variants":["hidden"],"numbers":["H1609"]},{"key":"held","display":"held","variants":["held"],"numbers":["H1620"]},{"key":"hometown","display":"hometown","variants":["hometown"],"numbers":["H1626"]},{"key":"honour","display":"honour","variants":["honour"],"numbers":["H1631"]},{"key":"hostess","display":"hostess","variants":["hostess"],"numbers":["H1640"]},{"key":"howl","display":"howl","variants":["howl"],"numbers":["H1649"]},{"key":"human being","display":"human being","variants":["human being"],"numbers":["H1653"]},{"key":"humorous","display":"humorous","variants":["humorous"],"numbers":["H1654"]},{"key":"humourous","display":"humourous","variants":["humourous"],"numbers":["H1655"]},{"key":"humor","display":"humor","variants":["humor"],"numbers":["H1656"]},{"key":"hunter","display":"hunter","variants":["hunter"],"numbers":["H1661"]},{"key":"identification","display":"identification","variants":["identification"],"numbers":["H1673"]},{"key":"immigration","display":"immigration","variants":["immigration"],"numbers":["H1683"]},{"key":"interpreter","display":"interpreter","variants":["interpreter"],"numbers":["H1733"]},{"key":"irrigation","display":"irrigation","variants":["irrigation"],"numbers":["H1745"]},{"key":"jewelry","display":"jewelry","variants":["jewelry"],"numbers":["H1759"]},{"key":"jewellery","display":"jewellery","variants":["jewellery"],"numbers":["H1760"]},{"key":"judgment","display":"judgment","variants":["judgment"],"numbers":["H1769"]},{"key":"judgement","display":"judgement","variants":["judgement"],"numbers":["H1770"]},{"key":"kangaroo","display":"kangaroo","variants":["kangaroo"],"numbers":["H1777"]},{"key":"kilo","display":"kilo","variants":["kilo"],"numbers":["H1785"]},{"key":"kilogramme","display":"kilogramme","variants":["kilogramme"],"numbers":["H1787"]},{"key":"kilometer","display":"kilometer","variants":["kilometer"],"numbers":["H1789"]},{"key":"lab","display":"lab","variants":["lab"],"numbers":["H1803"]},{"key":"labor","display":"labor","variants":["labor"],"numbers":["H1805"]},{"key":"lantern","display":"lantern","variants":["lantern"],"numbers":["H1815"]},{"key":"leaves","display":"leaves","variants":["leaves"],"numbers":["H1831"]},{"key":"learnt","display":"learnt","variants":["learnt"],"numbers":["H1835"]},{"key":"learned","display":"learned","variants":["learned"],"numbers":["H1836"]},{"key":"lemonade","display":"lemonade","variants":["lemonade"],"numbers":["H1845"]},{"key":"liberation","display":"liberation","variants":["liberation"],"numbers":["H1852"]},{"key":"lain","display":"lain","variants":["lain"],"numbers":["H1860"]},{"key":"lied","display":"lied","variants":["lied"],"numbers":["H1861"]},{"key":"lighted","display":"lighted","variants":["lighted"],"numbers":["H1865"]},{"key":"lit","display":"lit","variants":["lit"],"numbers":["H1866"]},{"key":"litre","display":"litre","variants":["litre"],"numbers":["H1880"]},{"key":"lounge","display":"lounge","variants":["lounge"],"numbers":["H1901"]},{"key":"madame","display":"madame","variants":["madame"],"numbers":["H1913"]},{"key":"mailbox","display":"mailbox","variants":["mailbox"],"numbers":["H1918"]},{"key":"made","display":"made","variants":["made"],"numbers":["H1924"]},{"key":"maple","display":"maple","variants":["maple"],"numbers":["H1935"]},{"key":"marble","display":"marble","variants":["marble"],"numbers":["H1937"]},{"key":"math","display":"math","variants":["math"],"numbers":["H1950"]},{"key":"maths","display":"maths","variants":["maths"],"numbers":["H1951"]},{"key":"maximum","display":"maximum","variants":["maximum"],"numbers":["H1954"]},{"key":"meant","display":"meant","variants":["meant"],"numbers":["H1960","H1961"]},{"key":"met","display":"met","variants":["met"],"numbers":["H1974"]},{"key":"merciful","display":"merciful","variants":["merciful"],"numbers":["H1985"]},{"key":"messy","display":"messy","variants":["messy"],"numbers":["H1991"]},{"key":"metre","display":"metre","variants":["metre"],"numbers":["H1994"]},{"key":"millimeter","display":"millimeter","variants":["millimeter"],"numbers":["H2005"]},{"key":"millionaire","display":"millionaire","variants":["millionaire"],"numbers":["H2006"]},{"key":"minibus","display":"minibus","variants":["minibus"],"numbers":["H2010"]},{"key":"ministry","display":"ministry","variants":["ministry"],"numbers":["H2013"]},{"key":"mistook","display":"mistook","variants":["mistook"],"numbers":["H2023"]},{"key":"misunderstood","display":"misunderstood","variants":["misunderstood"],"numbers":["H2026"]},{"key":"mixture","display":"mixture","variants":["mixture"],"numbers":["H2028"]},{"key":"modem","display":"modem","variants":["modem"],"numbers":["H2031"]},{"key":"mum","display":"mum","variants":["mum"],"numbers":["H2035"]},{"key":"mommy","display":"mommy","variants":["mommy"],"numbers":["H2037"]},{"key":"mummy","display":"mummy","variants":["mummy"],"numbers":["H2038"]},{"key":"moslem","display":"Moslem","variants":["Moslem"],"numbers":["H2051"]},{"key":"mosquito","display":"mosquito","variants":["mosquito"],"numbers":["H2052"]},{"key":"motherland","display":"motherland","variants":["motherland"],"numbers":["H2057"]},{"key":"motivation","display":"motivation","variants":["motivation"],"numbers":["H2058"]},{"key":"motorcycle","display":"motorcycle","variants":["motorcycle"],"numbers":["H2060"]},{"key":"motto","display":"motto","variants":["motto"],"numbers":["H2061"]},{"key":"mountainous","display":"mountainous","variants":["mountainous"],"numbers":["H2063"]},{"key":"mourn","display":"mourn","variants":["mourn"],"numbers":["H2064"]},{"key":"moustache","display":"moustache","variants":["moustache"],"numbers":["H2066"]},{"key":"mr.","display":"Mr.","variants":["Mr."],"numbers":["H2071"]},{"key":"mrs.","display":"Mrs.","variants":["Mrs."],"numbers":["H2073"]},{"key":"ms.","display":"Ms.","variants":["Ms."],"numbers":["H2075"]},{"key":"muddy","display":"muddy","variants":["muddy"],"numbers":["H2080"]},{"key":"multiply","display":"multiply","variants":["multiply"],"numbers":["H2081"]},{"key":"musician","display":"musician","variants":["musician"],"numbers":["H2087"]},{"key":"mustard","display":"mustard","variants":["mustard"],"numbers":["H2089"]},{"key":"mutton","display":"mutton","variants":["mutton"],"numbers":["H2090"]},{"key":"nationality","display":"nationality","variants":["nationality"],"numbers":["H2098"]},{"key":"neighbor","display":"neighbor","variants":["neighbor"],"numbers":["H2114"]},{"key":"neighborhood","display":"neighborhood","variants":["neighborhood"],"numbers":["H2116"]},{"key":"no.","display":"No.","variants":["No."],"numbers":["H2133"]},{"key":"novelist","display":"novelist","variants":["novelist"],"numbers":["H2156"]},{"key":"numb","display":"numb","variants":["numb"],"numbers":["H2161"]},{"key":"oceania","display":"Oceania","variants":["Oceania"],"numbers":["H2176"]},{"key":"offence","display":"offence","variants":["offence"],"numbers":["H2180"]},{"key":"offshore","display":"offshore","variants":["offshore"],"numbers":["H2185"]},{"key":"oh","display":"oh","variants":["oh"],"numbers":["H2187"]},{"key":"oilfield","display":"oilfield","variants":["oilfield"],"numbers":["H2189"]},{"key":"o.k.","display":"O.K.","variants":["O.K."],"numbers":["H2190"]},{"key":"olympics","display":"Olympics","variants":["Olympics"],"numbers":["H2194"]},{"key":"operator","display":"operator","variants":["operator"],"numbers":["H2207"]},{"key":"organise","display":"organise","variants":["organise"],"numbers":["H2221"]},{"key":"organisation","display":"organisation","variants":["organisation"],"numbers":["H2223"]},{"key":"ought","display":"ought","variants":["ought"],"numbers":["H2227"]},{"key":"outspoken","display":"outspoken","variants":["outspoken"],"numbers":["H2239"]},{"key":"outwards","display":"outwards","variants":["outwards"],"numbers":["H2242"]},{"key":"overweight","display":"overweight","variants":["overweight"],"numbers":["H2249"]},{"key":"pacific","display":"Pacific","variants":["Pacific"],"numbers":["H2257"]},{"key":"paddle","display":"paddle","variants":["paddle"],"numbers":["H2261"]},{"key":"pancake","display":"pancake","variants":["pancake"],"numbers":["H2272"]},{"key":"paperwork","display":"paperwork","variants":["paperwork"],"numbers":["H2276"]},{"key":"parrot","display":"parrot","variants":["parrot"],"numbers":["H2284"]},{"key":"part-time","display":"part-time","variants":["part-time"],"numbers":["H2290"]},{"key":"passer-by","display":"passer-by","variants":["passer-by"],"numbers":["H2295"]},{"key":"p.c.","display":"P.C.","variants":["P.C."],"numbers":["H2307"]},{"key":"personal computer","display":"personal computer","variants":["personal computer"],"numbers":["H2308"]},{"key":"p.e.","display":"P.E.","variants":["P.E."],"numbers":["H2309"]},{"key":"physical education","display":"physical education","variants":["physical education"],"numbers":["H2310"]},{"key":"peaceful","display":"peaceful","variants":["peaceful"],"numbers":["H2313"]},{"key":"pence","display":"pence","variants":["pence"],"numbers":["H2320"]},{"key":"pennies","display":"pennies","variants":["pennies"],"numbers":["H2321"]},{"key":"performer","display":"performer","variants":["performer"],"numbers":["H2331"]},{"key":"perfume","display":"perfume","variants":["perfume"],"numbers":["H2332"]},{"key":"phenomena","display":"phenomena","variants":["phenomena"],"numbers":["H2347"]},{"key":"phone","display":"phone","variants":["phone"],"numbers":["H2348"]},{"key":"photo","display":"photo","variants":["photo"],"numbers":["H2350"]},{"key":"physicist","display":"physicist","variants":["physicist"],"numbers":["H2357"]},{"key":"pianist","display":"pianist","variants":["pianist"],"numbers":["H2359"]},{"key":"pineapple","display":"pineapple","variants":["pineapple"],"numbers":["H2373"]},{"key":"ping-pong","display":"ping-pong","variants":["ping-pong"],"numbers":["H2374"]},{"key":"pleased","display":"pleased","variants":["pleased"],"numbers":["H2393"]},{"key":"p.m.","display":"p.m. / P.M.","variants":["p.m.","P.M."],"numbers":["H2399","H2401"]},{"key":"pm","display":"pm / PM","variants":["pm","PM"],"numbers":["H2400","H2402"]},{"key":"policewoman","display":"policewoman","variants":["policewoman"],"numbers":["H2412"]},{"key":"popcorn","display":"popcorn","variants":["popcorn"],"numbers":["H2425"]},{"key":"porridge","display":"porridge","variants":["porridge"],"numbers":["H2429"]},{"key":"portable","display":"portable","variants":["portable"],"numbers":["H2431"]},{"key":"possession","display":"possession","variants":["possession"],"numbers":["H2436"]},{"key":"postcode","display":"postcode","variants":["postcode"],"numbers":["H2442"]},{"key":"practice","display":"practice","variants":["practice"],"numbers":["H2455","H2457"]},{"key":"prayer","display":"prayer","variants":["prayer"],"numbers":["H2460"]},{"key":"presentation","display":"presentation","variants":["presentation"],"numbers":["H2473"]},{"key":"program","display":"program","variants":["program"],"numbers":["H2504"]},{"key":"properly","display":"properly","variants":["properly"],"numbers":["H2514"]},{"key":"punctuation","display":"punctuation","variants":["punctuation"],"numbers":["H2529"]},{"key":"punishment","display":"punishment","variants":["punishment"],"numbers":["H2531"]},{"key":"pyramid","display":"pyramid","variants":["pyramid"],"numbers":["H2541"]},{"key":"qualification","display":"qualification","variants":["qualification"],"numbers":["H2543"]},{"key":"quilt","display":"quilt","variants":["quilt"],"numbers":["H2554"]},{"key":"radiation","display":"radiation","variants":["radiation"],"numbers":["H2561"]},{"key":"radioactive","display":"radioactive","variants":["radioactive"],"numbers":["H2563"]},{"key":"radium","display":"radium","variants":["radium"],"numbers":["H2564"]},{"key":"rainfall","display":"rainfall","variants":["rainfall"],"numbers":["H2571"]},{"key":"razor","display":"razor","variants":["razor"],"numbers":["H2584"]},{"key":"realise","display":"realise","variants":["realise"],"numbers":["H2592"]},{"key":"rebuild","display":"rebuild","variants":["rebuild"],"numbers":["H2597"]},{"key":"rebuilt","display":"rebuilt","variants":["rebuilt"],"numbers":["H2598","H2599"]},{"key":"receiver","display":"receiver","variants":["receiver"],"numbers":["H2602"]},{"key":"receptionist","display":"receptionist","variants":["receptionist"],"numbers":["H2605"]},{"key":"recognise","display":"recognise","variants":["recognise"],"numbers":["H2609"]},{"key":"recorder","display":"recorder","variants":["recorder"],"numbers":["H2612"]},{"key":"rectangle","display":"rectangle","variants":["rectangle"],"numbers":["H2615"]},{"key":"referee","display":"referee","variants":["referee"],"numbers":["H2620"]},{"key":"revision","display":"revision","variants":["revision"],"numbers":["H2685"]},{"key":"rewind","display":"rewind","variants":["rewind"],"numbers":["H2688"]},{"key":"rhyme","display":"rhyme","variants":["rhyme"],"numbers":["H2689"]},{"key":"ridded","display":"ridded","variants":["ridded"],"numbers":["H2694","H2696"]},{"key":"rode","display":"rode","variants":["rode"],"numbers":["H2699"]},{"key":"ridden","display":"ridden","variants":["ridden"],"numbers":["H2700"]},{"key":"ridiculous","display":"ridiculous","variants":["ridiculous"],"numbers":["H2701"]},{"key":"rang","display":"rang","variants":["rang"],"numbers":["H2705"]},{"key":"rung","display":"rung","variants":["rung"],"numbers":["H2706"]},{"key":"ripen","display":"ripen","variants":["ripen"],"numbers":["H2708"]},{"key":"risen","display":"risen","variants":["risen"],"numbers":["H2711"]},{"key":"rooster","display":"rooster","variants":["rooster"],"numbers":["H2724"]},{"key":"rot","display":"rot","variants":["rot"],"numbers":["H2728"]},{"key":"roundabout","display":"roundabout","variants":["roundabout"],"numbers":["H2731"]},{"key":"rugby","display":"rugby","variants":["rugby"],"numbers":["H2738"]},{"key":"sacred","display":"sacred","variants":["sacred"],"numbers":["H2744"]},{"key":"salesgirl","display":"salesgirl","variants":["salesgirl"],"numbers":["H2755"]},{"key":"saleswoman","display":"saleswoman","variants":["saleswoman"],"numbers":["H2757"]},{"key":"salute","display":"salute","variants":["salute"],"numbers":["H2760"]},{"key":"saucer","display":"saucer","variants":["saucer"],"numbers":["H2767"]},{"key":"scarf","display":"scarf","variants":["scarf"],"numbers":["H2775"]},{"key":"sceptical","display":"sceptical","variants":["sceptical"],"numbers":["H2778"]},{"key":"schoolbag","display":"schoolbag","variants":["schoolbag"],"numbers":["H2784"]},{"key":"schoolboy","display":"schoolboy","variants":["schoolboy"],"numbers":["H2785"]},{"key":"schoolgirl","display":"schoolgirl","variants":["schoolgirl"],"numbers":["H2786"]},{"key":"schoolmate","display":"schoolmate","variants":["schoolmate"],"numbers":["H2787"]},{"key":"sculpture","display":"sculpture","variants":["sculpture"],"numbers":["H2797"]},{"key":"seagull","display":"seagull","variants":["seagull"],"numbers":["H2799"]},{"key":"seashell","display":"seashell","variants":["seashell"],"numbers":["H2802"]},{"key":"seaside","display":"seaside","variants":["seaside"],"numbers":["H2803"]},{"key":"seaweed","display":"seaweed","variants":["seaweed"],"numbers":["H2806"]},{"key":"saw","display":"saw","variants":["saw"],"numbers":["H2814"]},{"key":"seen","display":"seen","variants":["seen"],"numbers":["H2815"]},{"key":"sought","display":"sought","variants":["sought"],"numbers":["H2818","H2819"]},{"key":"selves","display":"selves","variants":["selves"],"numbers":["H2825"]},{"key":"selfish","display":"selfish","variants":["selfish"],"numbers":["H2826"]},{"key":"sold","display":"sold","variants":["sold"],"numbers":["H2828","H2829"]},{"key":"semicircle","display":"semicircle","variants":["semicircle"],"numbers":["H2830"]},{"key":"sent","display":"sent","variants":["sent"],"numbers":["H2833","H2834"]},{"key":"separation","display":"separation","variants":["separation"],"numbers":["H2840"]},{"key":"settler","display":"settler","variants":["settler"],"numbers":["H2849"]},{"key":"sewed","display":"sewed","variants":["sewed"],"numbers":["H2853"]},{"key":"sewn","display":"sewn","variants":["sewn"],"numbers":["H2854"]},{"key":"shabby","display":"shabby","variants":["shabby"],"numbers":["H2856"]},{"key":"shook","display":"shook","variants":["shook"],"numbers":["H2860"]},{"key":"shaken","display":"shaken","variants":["shaken"],"numbers":["H2861"]},{"key":"shark","display":"shark","variants":["shark"],"numbers":["H2867"]},{"key":"sharpen","display":"sharpen","variants":["sharpen"],"numbers":["H2869"]},{"key":"sharpener","display":"sharpener","variants":["sharpener"],"numbers":["H2870"]},{"key":"shaved","display":"shaved","variants":["shaved"],"numbers":["H2872"]},{"key":"shaven","display":"shaven","variants":["shaven"],"numbers":["H2873"]},{"key":"shaver","display":"shaver","variants":["shaver"],"numbers":["H2874"]},{"key":"shelves","display":"shelves","variants":["shelves"],"numbers":["H2879"]},{"key":"shone","display":"shone","variants":["shone"],"numbers":["H2882","H2883"]},{"key":"shopkeeper","display":"shopkeeper","variants":["shopkeeper"],"numbers":["H2892"]},{"key":"showed","display":"showed","variants":["showed"],"numbers":["H2904"]},{"key":"shown","display":"shown","variants":["shown"],"numbers":["H2905"]},{"key":"shrank","display":"shrank","variants":["shrank"],"numbers":["H2908"]},{"key":"shrunk","display":"shrunk","variants":["shrunk"],"numbers":["H2909","H2910"]},{"key":"sickness","display":"sickness","variants":["sickness"],"numbers":["H2917"]},{"key":"side road","display":"side road","variants":["side road"],"numbers":["H2919"]},{"key":"sideway","display":"sideway","variants":["sideway"],"numbers":["H2920"]},{"key":"silly","display":"silly","variants":["silly"],"numbers":["H2931"]},{"key":"sincerely","display":"sincerely","variants":["sincerely"],"numbers":["H2937"]},{"key":"sang","display":"sang","variants":["sang"],"numbers":["H2939"]},{"key":"sung","display":"sung","variants":["sung"],"numbers":["H2940"]},{"key":"sank","display":"sank","variants":["sank"],"numbers":["H2943"]},{"key":"sunk","display":"sunk","variants":["sunk"],"numbers":["H2944"]},{"key":"sat","display":"sat","variants":["sat"],"numbers":["H2948","H2949"]},{"key":"skateboard","display":"skateboard","variants":["skateboard"],"numbers":["H2953"]},{"key":"skilful","display":"skilful","variants":["skilful"],"numbers":["H2956"]},{"key":"skillful","display":"skillful","variants":["skillful"],"numbers":["H2957"]},{"key":"slavery","display":"slavery","variants":["slavery"],"numbers":["H2964"]},{"key":"slept","display":"slept","variants":["slept"],"numbers":["H2966","H2967"]},{"key":"slid","display":"slid","variants":["slid"],"numbers":["H2972","H2973"]},{"key":"smelt","display":"smelt","variants":["smelt"],"numbers":["H2981"]},{"key":"smelled","display":"smelled","variants":["smelled"],"numbers":["H2982"]},{"key":"smoker","display":"smoker","variants":["smoker"],"numbers":["H2986"]},{"key":"sneaker","display":"sneaker","variants":["sneaker"],"numbers":["H2989"]},{"key":"sneeze","display":"sneeze","variants":["sneeze"],"numbers":["H2990"]},{"key":"sniff","display":"sniff","variants":["sniff"],"numbers":["H2991"]},{"key":"sob","display":"sob","variants":["sob"],"numbers":["H2996"]},{"key":"socialist","display":"socialist","variants":["socialist"],"numbers":["H3000"]},{"key":"socket","display":"socket","variants":["socket"],"numbers":["H3003"]},{"key":"south-east","display":"south-east","variants":["south-east"],"numbers":["H3029"]},{"key":"south-west","display":"south-west","variants":["south-west"],"numbers":["H3031"]},{"key":"sowed","display":"sowed","variants":["sowed"],"numbers":["H3034"]},{"key":"sown","display":"sown","variants":["sown"],"numbers":["H3035"]},{"key":"sparrow","display":"sparrow","variants":["sparrow"],"numbers":["H3040"]},{"key":"spoke","display":"spoke","variants":["spoke"],"numbers":["H3042"]},{"key":"spoken","display":"spoken","variants":["spoken"],"numbers":["H3043","H3063"]},{"key":"spear","display":"spear","variants":["spear"],"numbers":["H3045"]},{"key":"specialist","display":"specialist","variants":["specialist"],"numbers":["H3047"]},{"key":"spent","display":"spent","variants":["spent"],"numbers":["H3054"]},{"key":"spiritual","display":"spiritual","variants":["spiritual"],"numbers":["H3057"]},{"key":"spoonful","display":"spoonful","variants":["spoonful"],"numbers":["H3068"]},{"key":"squirrel","display":"squirrel","variants":["squirrel"],"numbers":["H3077"]},{"key":"stainless","display":"stainless","variants":["stainless"],"numbers":["H3083"]},{"key":"stood","display":"stood","variants":["stood"],"numbers":["H3087"]},{"key":"starvation","display":"starvation","variants":["starvation"],"numbers":["H3092"]},{"key":"stateswoman","display":"stateswoman","variants":["stateswoman"],"numbers":["H3097"]},{"key":"statistics","display":"statistics","variants":["statistics"],"numbers":["H3099"]},{"key":"stole","display":"stole","variants":["stole"],"numbers":["H3106"]},{"key":"stolen","display":"stolen","variants":["stolen"],"numbers":["H3107"]},{"key":"steward","display":"steward","variants":["steward"],"numbers":["H3112"]},{"key":"stewardess","display":"stewardess","variants":["stewardess"],"numbers":["H3113"]},{"key":"story","display":"story","variants":["story"],"numbers":["H3123"]},{"key":"stout","display":"stout","variants":["stout"],"numbers":["H3124"]},{"key":"strait","display":"strait","variants":["strait"],"numbers":["H3128"]},{"key":"strawberry","display":"strawberry","variants":["strawberry"],"numbers":["H3132"]},{"key":"stubborn","display":"stubborn","variants":["stubborn"],"numbers":["H3143"]},{"key":"subscribe","display":"subscribe","variants":["subscribe"],"numbers":["H3152"]},{"key":"suitable","display":"suitable","variants":["suitable"],"numbers":["H3166"]},{"key":"suite","display":"suite","variants":["suite"],"numbers":["H3168"]},{"key":"sunburnt","display":"sunburnt","variants":["sunburnt"],"numbers":["H3172"]},{"key":"surgeon","display":"surgeon","variants":["surgeon"],"numbers":["H3187"]},{"key":"surrounding","display":"surrounding","variants":["surrounding"],"numbers":["H3191"]},{"key":"survival","display":"survival","variants":["survival"],"numbers":["H3192"]},{"key":"suspension","display":"suspension","variants":["suspension"],"numbers":["H3195"]},{"key":"swap","display":"swap","variants":["swap"],"numbers":["H3197"]},{"key":"swore","display":"swore","variants":["swore"],"numbers":["H3200"]},{"key":"sworn","display":"sworn","variants":["sworn"],"numbers":["H3201"]},{"key":"swept","display":"swept","variants":["swept"],"numbers":["H3205"]},{"key":"swelled","display":"swelled","variants":["swelled"],"numbers":["H3207"]},{"key":"swollen","display":"swollen","variants":["swollen"],"numbers":["H3208"]},{"key":"symphony","display":"symphony","variants":["symphony"],"numbers":["H3216"]},{"key":"table tennis","display":"table tennis","variants":["table tennis"],"numbers":["H3221"]},{"key":"took","display":"took","variants":["took"],"numbers":["H3226"]},{"key":"taken","display":"taken","variants":["taken"],"numbers":["H3227"]},{"key":"tasteless","display":"tasteless","variants":["tasteless"],"numbers":["H3238"]},{"key":"taxpayer","display":"taxpayer","variants":["taxpayer"],"numbers":["H3242"]},{"key":"taught","display":"taught","variants":["taught"],"numbers":["H3245"]},{"key":"teamwork","display":"teamwork","variants":["teamwork"],"numbers":["H3248"]},{"key":"teapot","display":"teapot","variants":["teapot"],"numbers":["H3249"]},{"key":"tore","display":"tore","variants":["tore"],"numbers":["H3251"]},{"key":"torn","display":"torn","variants":["torn"],"numbers":["H3252"]},{"key":"tease","display":"tease","variants":["tease"],"numbers":["H3253"]},{"key":"told","display":"told","variants":["told"],"numbers":["H3262"]},{"key":"tentative","display":"tentative","variants":["tentative"],"numbers":["H3272"]},{"key":"terrify","display":"terrify","variants":["terrify"],"numbers":["H3276"]},{"key":"theater","display":"theater","variants":["theater"],"numbers":["H3287"]},{"key":"theoretical","display":"theoretical","variants":["theoretical"],"numbers":["H3295"]},{"key":"thermos","display":"thermos","variants":["thermos"],"numbers":["H3299"]},{"key":"thieves","display":"thieves","variants":["thieves"],"numbers":["H3304"]},{"key":"thrill","display":"thrill","variants":["thrill"],"numbers":["H3317"]},{"key":"thriller","display":"thriller","variants":["thriller"],"numbers":["H3318"]},{"key":"threw","display":"threw","variants":["threw"],"numbers":["H3323"]},{"key":"thrown","display":"thrown","variants":["thrown"],"numbers":["H3324"]},{"key":"thunderstorm","display":"thunderstorm","variants":["thunderstorm"],"numbers":["H3326"]},{"key":"timetable","display":"timetable","variants":["timetable"],"numbers":["H3336"]},{"key":"tiresome","display":"tiresome","variants":["tiresome"],"numbers":["H3342"]},{"key":"tomb","display":"tomb","variants":["tomb"],"numbers":["H3353"]},{"key":"toothache","display":"toothache","variants":["toothache"],"numbers":["H3361"]},{"key":"toothbrush","display":"toothbrush","variants":["toothbrush"],"numbers":["H3362"]},{"key":"toothpaste","display":"toothpaste","variants":["toothpaste"],"numbers":["H3363"]},{"key":"tortoise","display":"tortoise","variants":["tortoise"],"numbers":["H3366"]},{"key":"toward","display":"toward","variants":["toward"],"numbers":["H3374"]},{"key":"translator","display":"translator","variants":["translator"],"numbers":["H3392"]},{"key":"traveler","display":"traveler","variants":["traveler"],"numbers":["H3397"]},{"key":"traveller","display":"traveller","variants":["traveller"],"numbers":["H3398"]},{"key":"treatment","display":"treatment","variants":["treatment"],"numbers":["H3401"]},{"key":"trolleybus","display":"trolleybus","variants":["trolleybus"],"numbers":["H3409"]},{"key":"t-shirt","display":"T-shirt","variants":["T-shirt"],"numbers":["H3421"]},{"key":"turning","display":"turning","variants":["turning"],"numbers":["H3426"]},{"key":"typhoon","display":"typhoon","variants":["typhoon"],"numbers":["H3433"]},{"key":"unable","display":"unable","variants":["unable"],"numbers":["H3440"]},{"key":"unbearable","display":"unbearable","variants":["unbearable"],"numbers":["H3441"]},{"key":"unbelievable","display":"unbelievable","variants":["unbelievable"],"numbers":["H3442"]},{"key":"uncomfortable","display":"uncomfortable","variants":["uncomfortable"],"numbers":["H3445"]},{"key":"unconditional","display":"unconditional","variants":["unconditional"],"numbers":["H3446"]},{"key":"unconscious","display":"unconscious","variants":["unconscious"],"numbers":["H3447"]},{"key":"understood","display":"understood","variants":["understood"],"numbers":["H3452"]},{"key":"undertook","display":"undertook","variants":["undertook"],"numbers":["H3454"]},{"key":"undertaken","display":"undertaken","variants":["undertaken"],"numbers":["H3455"]},{"key":"unfair","display":"unfair","variants":["unfair"],"numbers":["H3458"]},{"key":"unfit","display":"unfit","variants":["unfit"],"numbers":["H3459"]},{"key":"unfortunate","display":"unfortunate","variants":["unfortunate"],"numbers":["H3460"]},{"key":"unlike","display":"unlike","variants":["unlike"],"numbers":["H3470"]},{"key":"unrest","display":"unrest","variants":["unrest"],"numbers":["H3471"]},{"key":"unusual","display":"unusual","variants":["unusual"],"numbers":["H3473"]},{"key":"unwilling","display":"unwilling","variants":["unwilling"],"numbers":["H3474"]},{"key":"upwards","display":"upwards","variants":["upwards"],"numbers":["H3482"]},{"key":"vase","display":"vase","variants":["vase"],"numbers":["H3503"]},{"key":"vcd","display":"VCD","variants":["VCD"],"numbers":["H3505"]},{"key":"versatile compact disk","display":"versatile compact disk","variants":["versatile compact disk"],"numbers":["H3506"]},{"key":"vest","display":"vest","variants":["vest"],"numbers":["H3512"]},{"key":"vice","display":"vice","variants":["vice"],"numbers":["H3514"]},{"key":"videophone","display":"videophone","variants":["videophone"],"numbers":["H3518"]},{"key":"violinist","display":"violinist","variants":["violinist"],"numbers":["H3527"]},{"key":"wag","display":"wag","variants":["wag"],"numbers":["H3544"]},{"key":"waiting room","display":"waiting room","variants":["waiting room"],"numbers":["H3549"]},{"key":"woke","display":"woke","variants":["woke"],"numbers":["H3552"]},{"key":"woken","display":"woken","variants":["woken"],"numbers":["H3553"]},{"key":"walnut","display":"walnut","variants":["walnut"],"numbers":["H3557"]},{"key":"washroom","display":"washroom","variants":["washroom"],"numbers":["H3567"]},{"key":"watermelon","display":"watermelon","variants":["watermelon"],"numbers":["H3571"]},{"key":"wore","display":"wore","variants":["wore"],"numbers":["H3581"]},{"key":"worn","display":"worn","variants":["worn"],"numbers":["H3582","H3670"]},{"key":"westward","display":"westward","variants":["westward"],"numbers":["H3602"]},{"key":"westwards","display":"westwards","variants":["westwards"],"numbers":["H3603"]},{"key":"won","display":"won","variants":["won"],"numbers":["H3635"]},{"key":"withdrew","display":"withdrew","variants":["withdrew"],"numbers":["H3651"]},{"key":"withdrawn","display":"withdrawn","variants":["withdrawn"],"numbers":["H3652"]},{"key":"women","display":"women","variants":["women"],"numbers":["H3658"]},{"key":"woollen","display":"woollen","variants":["woollen"],"numbers":["H3663"]},{"key":"worried","display":"worried","variants":["worried"],"numbers":["H3671"]},{"key":"wrestle","display":"wrestle","variants":["wrestle"],"numbers":["H3679"]},{"key":"wrote","display":"wrote","variants":["wrote"],"numbers":["H3683"]},{"key":"written","display":"written","variants":["written"],"numbers":["H3684"]},{"key":"yawn","display":"yawn","variants":["yawn"],"numbers":["H3688"]},{"key":"yoghurt","display":"yoghurt","variants":["yoghurt"],"numbers":["H3695"]},{"key":"yummy","display":"yummy","variants":["yummy"],"numbers":["H3703"]},{"key":"zebra","display":"zebra","variants":["zebra"],"numbers":["H3704"]},{"key":"zip","display":"zip","variants":["zip"],"numbers":["H3706"]},{"key":"zipper","display":"zipper","variants":["zipper"],"numbers":["H3707"]},{"key":"zoom","display":"zoom","variants":["zoom"],"numbers":["H3710"]}];
+    const STORAGE_KEY = "cipian-gaokao-missing-cet4-review:" + DATASET_VERSION;
+    const grid = document.getElementById("grid");
+    const searchInput = document.getElementById("search");
+    const clearSearch = document.getElementById("clear-search");
+    const saveState = document.getElementById("save-state");
+    const visibleCount = document.getElementById("visible-count");
+    const exportButton = document.getElementById("export");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const toast = document.getElementById("toast");
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const wordByKey = new Map(WORDS.map((item) => [item.key, item]));
+    let activeFilter = "all";
+    let marked = new Set(loadMarked());
+    let toastTimer;
+
+    function loadMarked() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((key) => wordByKey.has(key));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function applyTheme(theme, persist = false) {
+      const resolved = theme === "warm" ? "warm" : "mono";
+      document.documentElement.dataset.theme = resolved;
+      themeToggle.textContent = resolved === "mono" ? "白底" : "纸色";
+      themeToggle.setAttribute(
+        "aria-label",
+        resolved === "mono" ? "当前白底黑字，切换到暖纸色" : "当前暖纸色，切换到白底黑字"
+      );
+      themeToggle.title = themeToggle.getAttribute("aria-label");
+      themeColor.content = resolved === "mono" ? "#ffffff" : "#f4f1e8";
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_KEY, resolved);
+        } catch (_) {}
+      }
+    }
+
+    function saveMarked(showFeedback = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...marked]));
+        saveState.textContent = "已保存 " + new Date().toLocaleTimeString("zh-CN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        saveState.className = "saved";
+      } catch (_) {
+        saveState.textContent = "保存失败";
+        saveState.className = "error";
+        if (showFeedback) showToast("本机存储不可用，请勿关闭页面");
+      }
+    }
+
+    function render() {
+      const fragment = document.createDocumentFragment();
+      for (const item of WORDS) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "word";
+        button.dataset.key = item.key;
+        button.dataset.search = (item.display + " " + item.numbers.join(" ") + " " + (item.scope || "")).toLowerCase();
+        button.textContent = item.display;
+        button.title = "\u9ad8\u8003\u884c\u53f7 " + item.numbers.join(", ");
+        if (item.scope) button.title += " · " + item.scope;
+        const isMarked = marked.has(item.key);
+        button.setAttribute("aria-pressed", String(isMarked));
+        button.setAttribute("aria-label", item.display + (isMarked ? "，已高亮" : "，未高亮"));
+        fragment.appendChild(button);
+      }
+      grid.replaceChildren(fragment);
+      updateCounts();
+      applyFilter();
+      saveMarked(false);
+    }
+
+    function updateCounts() {
+      const counts = {
+        all: WORDS.length,
+        marked: marked.size,
+        unmarked: WORDS.length - marked.size
+      };
+      for (const [name, count] of Object.entries(counts)) {
+        document.querySelector(`[data-count="${name}"]`).textContent = count;
+      }
+    }
+
+    function applyFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      clearSearch.classList.toggle("visible", Boolean(query));
+      let visible = 0;
+      for (const button of grid.children) {
+        const isMarked = marked.has(button.dataset.key);
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "marked" && isMarked) ||
+          (activeFilter === "unmarked" && !isMarked);
+        const matchesSearch = !query || button.dataset.search.includes(query);
+        const shouldShow = matchesFilter && matchesSearch;
+        button.classList.toggle("hidden", !shouldShow);
+        if (shouldShow) visible += 1;
+      }
+      visibleCount.textContent = "当前显示 " + visible + " 个";
+    }
+
+    function toggleWord(button) {
+      const key = button.dataset.key;
+      if (!wordByKey.has(key)) return;
+      if (marked.has(key)) {
+        marked.delete(key);
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", wordByKey.get(key).display + "，未高亮");
+      } else {
+        marked.add(key);
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", wordByKey.get(key).display + "，已高亮");
+      }
+      saveMarked();
+      updateCounts();
+      applyFilter();
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
+
+    function exportMarked() {
+      if (marked.size === 0) {
+        showToast("还没有高亮词");
+        return;
+      }
+      const lines = ["word\tsource_numbers\tstatus"];
+      for (const item of WORDS) {
+        if (marked.has(item.key)) {
+          lines.push(item.display + "\t" + item.numbers.join(",") + "\t" + "uncertain");
+        }
+      }
+      const blob = new Blob([lines.join("\n") + "\n"], { type: "text/tab-separated-values;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "gaokao_missing_cet4_uncertain_" + new Date().toISOString().slice(0, 10) + ".tsv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      showToast("已导出 " + marked.size + " 个高亮词");
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest(".word");
+      if (button) toggleWord(button);
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((entry) => {
+          entry.setAttribute("aria-selected", String(entry === button));
+        });
+        applyFilter();
+      });
+    });
+
+    let searchFrame = 0;
+    searchInput.addEventListener("input", () => {
+      cancelAnimationFrame(searchFrame);
+      searchFrame = requestAnimationFrame(applyFilter);
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      applyFilter();
+    });
+
+    exportButton.addEventListener("click", exportMarked);
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "warm" ? "mono" : "warm";
+      applyTheme(next, true);
+    });
+
+    window.addEventListener("pageshow", () => {
+      marked = new Set(loadMarked());
+      for (const button of grid.children) {
+        const isMarked = marked.has(button.dataset.key);
+        button.setAttribute("aria-pressed", String(isMarked));
+      }
+      updateCounts();
+      applyFilter();
+    });
+
+    applyTheme(document.documentElement.dataset.theme);
+    render();
+  </script>
+</body>
+</html>

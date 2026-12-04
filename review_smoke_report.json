@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "viewport": "390x844",
+  "pages": [
+    {
+      "title": "中考基础摸底",
+      "heading": "中考基础摸底",
+      "badge": "中考",
+      "count": 1431,
+      "theme": "mono",
+      "overflow": 0,
+      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
+      "firstKey": "size",
+      "firstPressed": "false",
+      "path": "/",
+      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-zhongkao.png",
+      "persisted": true
+    },
+    {
+      "title": "高考增量摸底",
+      "heading": "高考增量摸底",
+      "badge": "高考",
+      "count": 2212,
+      "theme": "mono",
+      "overflow": 0,
+      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
+      "firstKey": "abandon",
+      "firstPressed": "false",
+      "path": "/gaokao/",
+      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-gaokao.png",
+      "persisted": true
+    },
+    {
+      "title": "四级增量摸底",
+      "heading": "四级增量摸底",
+      "badge": "四级",
+      "count": 1985,
+      "theme": "mono",
+      "overflow": 0,
+      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
+      "firstKey": "rhythm",
+      "firstPressed": "false",
+      "path": "/cet4/",
+      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-cet4.png",
+      "persisted": true
+    },
+    {
+      "title": "高考未见于四级摸底",
+      "heading": "高考未见于四级摸底",
+      "badge": "高考未见于四级",
+      "count": 646,
+      "theme": "mono",
+      "overflow": 0,
+      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
+      "firstKey": "an",
+      "firstPressed": "false",
+      "path": "/gaokao-missing-cet4/",
+      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-gaokao-missing-cet4.png",
+      "persisted": true
+    }
+  ],
+  "failures": []
+}

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>高考词汇摸底</title>
+  <title>高考增量摸底</title>
   <script>
     (() => {
       try {
@@ -123,6 +123,14 @@
     .exam-badge[data-exam="合并"] {
       color: #45514d;
       background: #e7ebe7;
+    }
+    .exam-badge[data-exam="四级"] {
+      color: #4f5638;
+      background: #eef0df;
+    }
+    .exam-badge[data-exam="高考未见于四级"] {
+      color: #5d3b62;
+      background: #f0e4f1;
     }
     .head-row {
       display: flex;
@@ -393,10 +401,10 @@
   <header class="page-head">
     <div class="context-row">
       <a class="back-home" href="https://emberbeacon60.github.io/cipian/#vocab" aria-label="返回词篇词库">← 词篇</a>
-      <span class="exam-badge" data-exam="高考">高考词汇</span>
+      <span class="exam-badge" data-exam="高考">高考</span>
     </div>
     <div class="head-row">
-      <h1>高考词汇摸底</h1>
+      <h1>高考增量摸底</h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">白底</button>
       <button class="export" id="export" type="button">导出高亮</button>
     </div>
@@ -426,7 +434,7 @@
     </div>
   </section>
 
-  <main id="grid" aria-label="高考词汇摸底列表"></main>
+  <main id="grid" aria-label="高考增量摸底列表"></main>
 
   <details class="tailnote">
     <summary>数据口径与来源</summary>
@@ -434,7 +442,7 @@
       <p>高亮只代表“不熟或模糊、加入后续复习”，不会修改原始词表。</p>
     <p>
       数据版本：gaokao-review-20261204-v1<br>
-      生成时间：2026-12-04T23:07:46+08:00<br>
+      生成时间：2026-12-04T23:57:22+08:00<br>
       数据 SHA-256：d06813352041ae3b4d98c3a30d20980f5000e7b8e3bba31e12168f7d1cf2df97
     </p>
   </details>
@@ -514,9 +522,10 @@
         button.type = "button";
         button.className = "word";
         button.dataset.key = item.key;
-        button.dataset.search = (item.display + " " + item.numbers.join(" ")).toLowerCase();
+        button.dataset.search = (item.display + " " + item.numbers.join(" ") + " " + (item.scope || "")).toLowerCase();
         button.textContent = item.display;
         button.title = "PDF \u7f16\u53f7 " + item.numbers.join(", ");
+        if (item.scope) button.title += " · " + item.scope;
         const isMarked = marked.has(item.key);
         button.setAttribute("aria-pressed", String(isMarked));
         button.setAttribute("aria-label", item.display + (isMarked ? "，已高亮" : "，未高亮"));

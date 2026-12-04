@@ -147,11 +147,11 @@ def render_html(
     dataset_hash: str,
     *,
     dataset_version: str = DATASET_VERSION,
-    page_title: str = "中考词汇摸底",
+    page_title: str = "中考基础摸底",
     page_kind: str = "中考",
     page_meta: str | None = None,
     rule_text: str = "点一下 = 稍生词，先别删；再点取消",
-    grid_label: str = "中考词汇摸底列表",
+    grid_label: str = "中考基础摸底列表",
     storage_namespace: str = "cipian-junior-review:",
     search_placeholder: str = "搜单词或 PDF 编号",
     number_label: str = "PDF 编号",
@@ -302,6 +302,14 @@ def render_html(
     .exam-badge[data-exam="合并"] {{
       color: #45514d;
       background: #e7ebe7;
+    }}
+    .exam-badge[data-exam="四级"] {{
+      color: #4f5638;
+      background: #eef0df;
+    }}
+    .exam-badge[data-exam="高考未见于四级"] {{
+      color: #5d3b62;
+      background: #f0e4f1;
     }}
     .head-row {{
       display: flex;
@@ -572,7 +580,7 @@ def render_html(
   <header class="page-head">
     <div class="context-row">
       <a class="back-home" href="{html.escape(CIPIAN_HOME_URL)}" aria-label="返回词篇词库">← 词篇</a>
-      <span class="exam-badge" data-exam="{html.escape(page_kind)}">{html.escape(page_kind)}词汇</span>
+      <span class="exam-badge" data-exam="{html.escape(page_kind)}">{html.escape(page_kind)}</span>
     </div>
     <div class="head-row">
       <h1>{html.escape(page_title)}</h1>
@@ -692,9 +700,10 @@ def render_html(
         button.type = "button";
         button.className = "word";
         button.dataset.key = item.key;
-        button.dataset.search = (item.display + " " + item.numbers.join(" ")).toLowerCase();
+        button.dataset.search = (item.display + " " + item.numbers.join(" ") + " " + (item.scope || "")).toLowerCase();
         button.textContent = item.display;
         button.title = {json.dumps(number_label + " ")} + item.numbers.join(", ");
+        if (item.scope) button.title += " · " + item.scope;
         const isMarked = marked.has(item.key);
         button.setAttribute("aria-pressed", String(isMarked));
         button.setAttribute("aria-label", item.display + (isMarked ? "，已高亮" : "，未高亮"));
