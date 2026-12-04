@@ -36,7 +36,7 @@ class GeneratedReviewPagesTest(unittest.TestCase):
         self.assertIn(f'"{storage_prefix}" + DATASET_VERSION', html)
         self.assertEqual(len({word["key"] for word in words}), count)
 
-    def test_four_pages_have_fixed_titles_and_counts(self) -> None:
+    def test_five_pages_have_fixed_titles_and_counts(self) -> None:
         self.assert_page(
             "index.html",
             title="中考基础摸底",
@@ -65,6 +65,33 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             count=646,
             storage_prefix="cipian-gaokao-missing-cet4-review:",
         )
+        self.assert_page(
+            "cet6/index.html",
+            title="六级增量摸底",
+            badge="六级",
+            count=1092,
+            storage_prefix="cipian-cet6-review:",
+        )
+
+    def test_cet4_explanation_is_unambiguous_and_dataset_is_unchanged(self) -> None:
+        html = (ROOT / "cet4" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "四级 5048 = 中考重叠 1431 + 高考增量重叠 1632 + 四级独有 1985",
+            html,
+        )
+        self.assertIn(
+            "高考增量 2212 中，1632 个出现在四级，580 个未出现在四级。",
+            html,
+        )
+        manifest = json.loads(
+            (ROOT / "cet4" / "review_manifest.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(manifest["version"], "cet4-incremental-review-20261204-v1")
+        self.assertEqual(manifest["uniqueReviewWords"], 1985)
+        self.assertEqual(
+            manifest["datasetSha256"],
+            "7b0712a3902bb22299fa0b97e223786097d2c735277ba1f1d80d59605a3f4bfc",
+        )
 
     def test_old_combined_page_is_not_deployed(self) -> None:
         self.assertFalse((ROOT / "combined" / "index.html").exists())
@@ -77,6 +104,7 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             "gaokao-missing-cet4/index.html": (
                 ROOT / "gaokao-missing-cet4" / "review_manifest.json"
             ),
+            "cet6/index.html": ROOT / "cet6" / "review_manifest.json",
         }
         for page, manifest_path in manifests.items():
             html = (ROOT / page).read_text(encoding="utf-8")

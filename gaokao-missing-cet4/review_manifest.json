@@ -1,7 +1,7 @@
 {
   "version": "gaokao-missing-cet4-review-20261204-v1",
-  "scopeVersion": "vocab-scope-20261204-v2",
-  "generatedAt": "2026-12-04T23:57:30+08:00",
+  "scopeVersion": "vocab-scope-20261205-v3",
+  "generatedAt": "2026-12-05T01:17:42+08:00",
   "counts": {
     "cet4Unique": 5048,
     "juniorMatched": 1431,
@@ -9,7 +9,14 @@
     "cet4Only": 1985,
     "highMissingCet4": 646,
     "juniorMissingCet4": 110,
-    "highMissingAndJunior": 66
+    "highMissingAndJunior": 66,
+    "cet6Entries": 5301,
+    "cet6Unique": 5296,
+    "cet6Cet4Overlap": 4107,
+    "cet6HighOverlap": 2714,
+    "cet6JuniorOverlap": 1305,
+    "cet6UnionOverlap": 4204,
+    "cet6Incremental": 1092
   },
   "forbiddenMainEntryTotals": [
     2675,

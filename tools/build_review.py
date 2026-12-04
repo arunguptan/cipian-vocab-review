@@ -42,10 +42,14 @@ def fetch(url: str) -> bytes:
     return response.content
 
 
-def parse_pdf(pdf_bytes: bytes) -> tuple[list[tuple[int, str]], dict]:
+def parse_numbered_vocabulary_pdf(
+    pdf_bytes: bytes,
+    *,
+    expected_total: int,
+    words_per_page: int = 20,
+) -> tuple[list[tuple[int, str]], dict]:
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     rows: list[tuple[int, str]] = []
-    expected_total = 5050
 
     for page_index in range(doc.page_count):
         text = doc[page_index].get_text("text")
@@ -60,8 +64,8 @@ def parse_pdf(pdf_bytes: bytes) -> tuple[list[tuple[int, str]], dict]:
             else ""
         )
         lines = [line.strip() for line in chunk.splitlines() if line.strip()]
-        start = page_index * 20 + 1
-        end = min(page_index * 20 + 20, expected_total)
+        start = page_index * words_per_page + 1
+        end = min(page_index * words_per_page + words_per_page, expected_total)
         found: dict[int, str] = {}
 
         for line_index, line in enumerate(lines):
@@ -90,6 +94,10 @@ def parse_pdf(pdf_bytes: bytes) -> tuple[list[tuple[int, str]], dict]:
         "entries": len(rows),
     }
     return rows, metadata
+
+
+def parse_pdf(pdf_bytes: bytes) -> tuple[list[tuple[int, str]], dict]:
+    return parse_numbered_vocabulary_pdf(pdf_bytes, expected_total=5050)
 
 
 def parse_junior(xlsx_bytes: bytes) -> list[str]:
@@ -306,6 +314,10 @@ def render_html(
     .exam-badge[data-exam="四级"] {{
       color: #4f5638;
       background: #eef0df;
+    }}
+    .exam-badge[data-exam="六级"] {{
+      color: #315b57;
+      background: #e1efec;
     }}
     .exam-badge[data-exam="高考未见于四级"] {{
       color: #5d3b62;

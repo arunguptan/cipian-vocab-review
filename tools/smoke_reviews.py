@@ -23,6 +23,7 @@ PAGES = [
         646,
         "高考未见于四级",
     ),
+    ("cet6", "/cet6/", "六级增量摸底", 1092, "六级"),
 ]
 
 
@@ -96,6 +97,34 @@ def main() -> int:
                     failures.append(f"{slug}: horizontal overflow={state['overflow']}")
                 if not state["backHref"].endswith("/cipian/#vocab"):
                     failures.append(f"{slug}: back href={state['backHref']}")
+
+                page.locator("#search").fill(state["firstKey"])
+                page.wait_for_timeout(120)
+                search_state = page.evaluate(
+                    """query => {
+                      const visible = [...document.querySelectorAll('.word:not(.hidden)')];
+                      return {
+                        count: visible.length,
+                        allMatch: visible.every(
+                          word => word.dataset.search.includes(query)
+                        )
+                      };
+                    }""",
+                    state["firstKey"],
+                )
+                if (
+                    search_state["count"] < 1
+                    or search_state["count"] >= count
+                    or not search_state["allMatch"]
+                ):
+                    failures.append(
+                        f"{slug}: search state={search_state} "
+                        f"for {state['firstKey']}"
+                    )
+                page.locator("#search").fill("")
+                page.wait_for_timeout(120)
+                if page.locator(".word:not(.hidden)").count() != count:
+                    failures.append(f"{slug}: search clear did not restore all words")
 
                 page.locator(".word").first.click()
                 page.wait_for_timeout(80)

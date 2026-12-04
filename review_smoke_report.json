@@ -57,6 +57,20 @@
       "path": "/gaokao-missing-cet4/",
       "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-gaokao-missing-cet4.png",
       "persisted": true
+    },
+    {
+      "title": "六级增量摸底",
+      "heading": "六级增量摸底",
+      "badge": "六级",
+      "count": 1092,
+      "theme": "mono",
+      "overflow": 0,
+      "backHref": "https://emberbeacon60.github.io/cipian/#vocab",
+      "firstKey": "hemisphere",
+      "firstPressed": "false",
+      "path": "/cet6/",
+      "screenshot": "E:\\Learning\\English\\cipian-vocab-review\\screenshots\\mobile-review-cet6.png",
+      "persisted": true
     }
   ],
   "failures": []

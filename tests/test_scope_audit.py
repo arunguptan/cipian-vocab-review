@@ -28,6 +28,13 @@ class ScopeAuditContractTest(unittest.TestCase):
                 "highMissingAndJunior": len(
                     self.scope.high_missing_and_junior
                 ),
+                "cet6Entries": len(self.scope.cet6_rows),
+                "cet6Unique": len(self.scope.cet6_groups),
+                "cet6Cet4Overlap": len(self.scope.cet6_cet4_overlap),
+                "cet6HighOverlap": len(self.scope.cet6_high_overlap),
+                "cet6JuniorOverlap": len(self.scope.cet6_junior_overlap),
+                "cet6UnionOverlap": len(self.scope.cet6_union_overlap),
+                "cet6Incremental": len(self.scope.cet6_incremental),
             },
             EXPECTED_COUNTS,
         )
@@ -48,6 +55,19 @@ class ScopeAuditContractTest(unittest.TestCase):
         self.assertFalse(set(self.scope.cet4_only) & self.scope.junior_set)
         self.assertFalse(set(self.scope.cet4_only) & self.scope.high_set)
 
+    def test_cet6_incremental_is_disjoint_from_all_three_scopes(self) -> None:
+        incremental = set(self.scope.cet6_incremental)
+        self.assertEqual(len(self.scope.cet6_rows), 5301)
+        self.assertEqual(len(self.scope.cet6_groups), 5296)
+        self.assertEqual(len(incremental), 1092)
+        self.assertFalse(incremental & set(self.scope.cet4_groups))
+        self.assertFalse(incremental & self.scope.high_set)
+        self.assertFalse(incremental & self.scope.junior_set)
+        self.assertEqual(
+            len(self.scope.cet6_union_overlap),
+            len(self.scope.cet6_groups) - len(incremental),
+        )
+
     def test_source_hashes_are_fixed(self) -> None:
         self.assertEqual(
             self.scope.source_sha256,
@@ -56,6 +76,7 @@ class ScopeAuditContractTest(unittest.TestCase):
                 "juniorVocabulary": "51fa28d22d890429b91fd708bf74bb333301ca0dd88a7523447476f9a9a8988c",
                 "juniorVocabularyWorkbook": "51fa28d22d890429b91fd708bf74bb333301ca0dd88a7523447476f9a9a8988c",
                 "highSchoolVocabulary": "5c29c4b367ceadd65a9aaf78e83f372c30609a6267d9b3009f1cdfff281ed942",
+                "cet6Pdf": "6e1aaceccd394dba98d8406fac131bb0f8dddc541b381d0830f5c2b3514b0ecd",
             },
         )
 

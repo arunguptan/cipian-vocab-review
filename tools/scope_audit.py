@@ -10,11 +10,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from build_gaokao_review import HIGH_SCHOOL_PATH, SOURCE_BASE, parse_xlsx_rows
-from build_review import JUNIOR_URL, PDF_URL, ROOT, fetch, normalize, parse_junior, parse_pdf
+from build_review import (
+    JUNIOR_URL,
+    PDF_URL,
+    ROOT,
+    fetch,
+    normalize,
+    parse_junior,
+    parse_numbered_vocabulary_pdf,
+)
 
 
 JUNIOR_PATH = "2.中考/初中英语大纲词汇.xlsx"
-SCOPE_VERSION = "vocab-scope-20261204-v2"
+CET6_URL = "https://static.beingfine.cn/pdf/bbdc_CET6CHSG_uY5C.pdf"
+CET6_SHA256 = "6e1aaceccd394dba98d8406fac131bb0f8dddc541b381d0830f5c2b3514b0ecd"
+CET6_EXPECTED_ENTRIES = 5301
+SCOPE_VERSION = "vocab-scope-20261205-v3"
 EXPECTED_COUNTS = {
     "cet4Unique": 5048,
     "juniorMatched": 1431,
@@ -23,6 +34,13 @@ EXPECTED_COUNTS = {
     "highMissingCet4": 646,
     "juniorMissingCet4": 110,
     "highMissingAndJunior": 66,
+    "cet6Entries": 5301,
+    "cet6Unique": 5296,
+    "cet6Cet4Overlap": 4107,
+    "cet6HighOverlap": 2714,
+    "cet6JuniorOverlap": 1305,
+    "cet6UnionOverlap": 4204,
+    "cet6Incremental": 1092,
 }
 FORBIDDEN_MAIN_ENTRY_TOTALS = (2675, 2858)
 
@@ -34,7 +52,10 @@ class Scope:
     junior_rows: list[tuple[int, str]]
     high_rows: list[tuple[int, str]]
     pdf_meta: dict
+    cet6_rows: list[tuple[int, str]]
+    cet6_meta: dict
     cet4_groups: collections.OrderedDict[str, dict]
+    cet6_groups: collections.OrderedDict[str, dict]
     junior_set: set[str]
     high_set: set[str]
     junior_matched: collections.OrderedDict[str, dict]
@@ -43,6 +64,11 @@ class Scope:
     high_missing_cet4: collections.OrderedDict[str, dict]
     junior_missing_cet4: set[str]
     high_missing_and_junior: set[str]
+    cet6_cet4_overlap: set[str]
+    cet6_high_overlap: set[str]
+    cet6_junior_overlap: set[str]
+    cet6_union_overlap: set[str]
+    cet6_incremental: collections.OrderedDict[str, dict]
     source_sha256: dict[str, str]
 
 
@@ -75,13 +101,22 @@ def load_scope() -> Scope:
     junior_bytes = fetch(JUNIOR_URL)
     junior_workbook_bytes = fetch(junior_workbook_url)
     high_bytes = fetch(high_url)
+    cet6_bytes = fetch(CET6_URL)
 
-    cet4_rows, pdf_meta = parse_pdf(pdf_bytes)
+    cet4_rows, pdf_meta = parse_numbered_vocabulary_pdf(
+        pdf_bytes,
+        expected_total=5050,
+    )
     junior_words = parse_junior(junior_bytes)
     junior_rows = parse_xlsx_rows(junior_workbook_bytes)
     high_rows = parse_xlsx_rows(high_bytes)
+    cet6_rows, cet6_meta = parse_numbered_vocabulary_pdf(
+        cet6_bytes,
+        expected_total=CET6_EXPECTED_ENTRIES,
+    )
 
     cet4_groups = make_groups(cet4_rows, "C")
+    cet6_groups = make_groups(cet6_rows, "6-")
     high_groups = make_groups(high_rows, "H")
     junior_set = {normalize(word) for word in junior_words} | {
         normalize(word) for _, word in junior_rows
@@ -104,6 +139,15 @@ def load_scope() -> Scope:
     )
     junior_missing_cet4 = junior_set - set(cet4_groups)
     high_missing_and_junior = set(high_missing_cet4) & junior_set
+    cet6_keys = set(cet6_groups)
+    cet4_keys = set(cet4_groups)
+    cet6_cet4_overlap = cet6_keys & cet4_keys
+    cet6_high_overlap = cet6_keys & high_set
+    cet6_junior_overlap = cet6_keys & junior_set
+    cet6_union_overlap = cet6_keys & (cet4_keys | high_set | junior_set)
+    cet6_incremental = collections.OrderedDict(
+        (key, group) for key, group in cet6_groups.items() if key not in cet6_union_overlap
+    )
 
     return Scope(
         cet4_rows=cet4_rows,
@@ -111,7 +155,10 @@ def load_scope() -> Scope:
         junior_rows=junior_rows,
         high_rows=high_rows,
         pdf_meta=pdf_meta,
+        cet6_rows=cet6_rows,
+        cet6_meta=cet6_meta,
         cet4_groups=cet4_groups,
+        cet6_groups=cet6_groups,
         junior_set=junior_set,
         high_set=high_set,
         junior_matched=junior_matched,
@@ -120,6 +167,11 @@ def load_scope() -> Scope:
         high_missing_cet4=high_missing_cet4,
         junior_missing_cet4=junior_missing_cet4,
         high_missing_and_junior=high_missing_and_junior,
+        cet6_cet4_overlap=cet6_cet4_overlap,
+        cet6_high_overlap=cet6_high_overlap,
+        cet6_junior_overlap=cet6_junior_overlap,
+        cet6_union_overlap=cet6_union_overlap,
+        cet6_incremental=cet6_incremental,
         source_sha256={
             "cet4Pdf": hashlib.sha256(pdf_bytes).hexdigest(),
             "juniorVocabulary": hashlib.sha256(junior_bytes).hexdigest(),
@@ -127,6 +179,7 @@ def load_scope() -> Scope:
                 junior_workbook_bytes
             ).hexdigest(),
             "highSchoolVocabulary": hashlib.sha256(high_bytes).hexdigest(),
+            "cet6Pdf": hashlib.sha256(cet6_bytes).hexdigest(),
         },
     )
 
@@ -142,6 +195,13 @@ def build_report(scope: Scope) -> dict:
         "highMissingCet4": len(scope.high_missing_cet4),
         "juniorMissingCet4": len(scope.junior_missing_cet4),
         "highMissingAndJunior": len(scope.high_missing_and_junior),
+        "cet6Entries": len(scope.cet6_rows),
+        "cet6Unique": len(scope.cet6_groups),
+        "cet6Cet4Overlap": len(scope.cet6_cet4_overlap),
+        "cet6HighOverlap": len(scope.cet6_high_overlap),
+        "cet6JuniorOverlap": len(scope.cet6_junior_overlap),
+        "cet6UnionOverlap": len(scope.cet6_union_overlap),
+        "cet6Incremental": len(scope.cet6_incremental),
     }
     if counts != EXPECTED_COUNTS:
         raise ValueError(
@@ -152,6 +212,11 @@ def build_report(scope: Scope) -> dict:
         raise ValueError(
             "Forbidden aggregate totals leaked into a canonical scope count: "
             f"{counts}"
+        )
+    if scope.source_sha256["cet6Pdf"] != CET6_SHA256:
+        raise ValueError(
+            "CET6 source hash mismatch: "
+            f"expected {CET6_SHA256}, got {scope.source_sha256['cet6Pdf']}"
         )
 
     return {
@@ -185,6 +250,13 @@ def build_report(scope: Scope) -> dict:
                 "uniqueWords": len(scope.high_set),
                 "sha256": scope.source_sha256["highSchoolVocabulary"],
             },
+            "cet6Pdf": {
+                "url": CET6_URL,
+                "entries": len(scope.cet6_rows),
+                "uniqueWords": len(scope.cet6_groups),
+                "sha256": scope.source_sha256["cet6Pdf"],
+                "metadata": scope.cet6_meta,
+            },
         },
         "counts": counts,
         "forbiddenMainEntryTotals": list(FORBIDDEN_MAIN_ENTRY_TOTALS),
@@ -201,7 +273,7 @@ def build_report(scope: Scope) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Recalculate and assert the four vocabulary-review scopes."
+        description="Recalculate and assert all fixed vocabulary-review scopes."
     )
     parser.add_argument(
         "--output",

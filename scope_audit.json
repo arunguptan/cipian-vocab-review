@@ -1,6 +1,6 @@
 {
-  "version": "vocab-scope-20261204-v2",
-  "generatedAt": "2026-12-04T23:56:20+08:00",
+  "version": "vocab-scope-20261205-v3",
+  "generatedAt": "2026-12-05T01:17:22+08:00",
   "normalization": "trim, lowercase, collapse whitespace, normalize curly apostrophes",
   "sources": {
     "cet4Pdf": {
@@ -31,6 +31,18 @@
       "entries": 3709,
       "uniqueWords": 3628,
       "sha256": "5c29c4b367ceadd65a9aaf78e83f372c30609a6267d9b3009f1cdfff281ed942"
+    },
+    "cet6Pdf": {
+      "url": "https://static.beingfine.cn/pdf/bbdc_CET6CHSG_uY5C.pdf",
+      "entries": 5301,
+      "uniqueWords": 5296,
+      "sha256": "6e1aaceccd394dba98d8406fac131bb0f8dddc541b381d0830f5c2b3514b0ecd",
+      "metadata": {
+        "title": "{{title}}",
+        "author": "",
+        "pages": 266,
+        "entries": 5301
+      }
     }
   },
   "counts": {
@@ -40,7 +52,14 @@
     "cet4Only": 1985,
     "highMissingCet4": 646,
     "juniorMissingCet4": 110,
-    "highMissingAndJunior": 66
+    "highMissingAndJunior": 66,
+    "cet6Entries": 5301,
+    "cet6Unique": 5296,
+    "cet6Cet4Overlap": 4107,
+    "cet6HighOverlap": 2714,
+    "cet6JuniorOverlap": 1305,
+    "cet6UnionOverlap": 4204,
+    "cet6Incremental": 1092
   },
   "forbiddenMainEntryTotals": [
     2675,
