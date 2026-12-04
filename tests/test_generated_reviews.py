@@ -41,7 +41,7 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             "index.html",
             title="中考基础摸底",
             badge="中考",
-            count=1431,
+            count=1541,
             storage_prefix="cipian-junior-review:",
         )
         self.assert_page(
@@ -83,6 +83,11 @@ class GeneratedReviewPagesTest(unittest.TestCase):
             "高考增量 2212 中，1632 个出现在四级，580 个未出现在四级。",
             html,
         )
+        self.assertIn(
+            "四级阶段累计覆盖 5738 = 中考基础 1541 + "
+            "高考增量 2212 + 四级增量 1985",
+            html,
+        )
         manifest = json.loads(
             (ROOT / "cet4" / "review_manifest.json").read_text(encoding="utf-8")
         )
@@ -91,6 +96,14 @@ class GeneratedReviewPagesTest(unittest.TestCase):
         self.assertEqual(
             manifest["datasetSha256"],
             "7b0712a3902bb22299fa0b97e223786097d2c735277ba1f1d80d59605a3f4bfc",
+        )
+
+    def test_cet6_explains_the_6830_four_layer_total(self) -> None:
+        html = (ROOT / "cet6" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "六级阶段累计覆盖 6830 = 中考基础 1541 + 高考增量 2212 + "
+            "四级增量 1985 + 六级增量 1092",
+            html,
         )
 
     def test_old_combined_page_is_not_deployed(self) -> None:

@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "screenshots"
 PAGES = [
-    ("zhongkao", "/", "中考基础摸底", 1431, "中考"),
+    ("zhongkao", "/", "中考基础摸底", 1541, "中考"),
     ("gaokao", "/gaokao/", "高考增量摸底", 2212, "高考"),
     ("cet4", "/cet4/", "四级增量摸底", 1985, "四级"),
     (

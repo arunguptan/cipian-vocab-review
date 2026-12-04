@@ -1,8 +1,9 @@
 {
   "version": "cet6-incremental-review-20261205-v1",
   "scopeVersion": "vocab-scope-20261205-v3",
-  "generatedAt": "2026-12-05T01:18:01+08:00",
+  "generatedAt": "2026-12-05T01:23:16+08:00",
   "counts": {
+    "juniorBase": 1541,
     "cet4Unique": 5048,
     "juniorMatched": 1431,
     "highIncremental": 2212,
@@ -16,7 +17,11 @@
     "cet6HighOverlap": 2714,
     "cet6JuniorOverlap": 1305,
     "cet6UnionOverlap": 4204,
-    "cet6Incremental": 1092
+    "cet6Incremental": 1092,
+    "highStageCumulative": 3753,
+    "cet4StageCumulative": 5738,
+    "cet6StageCumulative": 6830,
+    "fourLayerTotal": 6830
   },
   "forbiddenMainEntryTotals": [
     2675,

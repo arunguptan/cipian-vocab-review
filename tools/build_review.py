@@ -100,17 +100,54 @@ def parse_pdf(pdf_bytes: bytes) -> tuple[list[tuple[int, str]], dict]:
     return parse_numbered_vocabulary_pdf(pdf_bytes, expected_total=5050)
 
 
-def parse_junior(xlsx_bytes: bytes) -> list[str]:
+def parse_junior_rows(xlsx_bytes: bytes) -> list[tuple[int, str]]:
     workbook = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), read_only=True, data_only=True)
     sheet = workbook["Sheet1"]
-    words: list[str] = []
-    for row in sheet.iter_rows(min_row=2, values_only=True):
+    rows: list[tuple[int, str]] = []
+    for row_number, row in enumerate(
+        sheet.iter_rows(min_row=2, values_only=True),
+        start=2,
+    ):
         word = (row[0] or "").strip()
         if word:
-            words.append(word)
-    if not words:
+            rows.append((row_number, word))
+    if not rows:
         raise ValueError("Junior vocabulary list is empty")
-    return words
+    return rows
+
+
+def parse_junior(xlsx_bytes: bytes) -> list[str]:
+    return [word for _, word in parse_junior_rows(xlsx_bytes)]
+
+
+def build_source_groups(
+    rows: list[tuple[int, str]],
+    prefix: str,
+) -> tuple[list[dict], list[dict]]:
+    grouped: collections.OrderedDict[str, dict] = collections.OrderedDict()
+    for source_number, word in rows:
+        key = normalize(word)
+        group = grouped.setdefault(
+            key,
+            {
+                "key": key,
+                "display": word,
+                "variants": [],
+                "numbers": [],
+            },
+        )
+        group["numbers"].append(f"{prefix}{source_number}")
+        if word not in group["variants"]:
+            group["variants"].append(word)
+
+    review_words: list[dict] = []
+    duplicates: list[dict] = []
+    for group in grouped.values():
+        group["display"] = " / ".join(group["variants"])
+        review_words.append(group)
+        if len(group["numbers"]) > 1:
+            duplicates.append(group)
+    return review_words, duplicates
 
 
 def build_groups(
@@ -855,12 +892,13 @@ def render_html(
 
 
 def main() -> None:
-    pdf_bytes = fetch(PDF_URL)
     junior_bytes = fetch(JUNIOR_URL)
-    pdf_rows, pdf_meta = parse_pdf(pdf_bytes)
-    junior_words = parse_junior(junior_bytes)
-    review_words, duplicates = build_groups(pdf_rows, junior_words)
-    matched_entries = sum(len(item["numbers"]) for item in review_words)
+    junior_rows = parse_junior_rows(junior_bytes)
+    review_words, duplicates = build_source_groups(junior_rows, "J")
+    if len(review_words) != 1541:
+        raise ValueError(
+            f"Expected 1541 unique junior-base words, got {len(review_words)}"
+        )
     dataset_hash = hashlib.sha256(
         json.dumps(
             review_words,
@@ -874,22 +912,28 @@ def main() -> None:
         "version": DATASET_VERSION,
         "generatedAt": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "sources": {
-            "pdf": {
-                "url": PDF_URL,
-                "sha256": sha256(pdf_bytes),
-                "bytes": len(pdf_bytes),
-                **pdf_meta,
-            },
             "juniorVocabulary": {
                 "url": JUNIOR_URL,
                 "upstream": "https://github.com/lilinji/English",
                 "license": "CC BY-NC-SA 4.0",
                 "sha256": sha256(junior_bytes),
                 "bytes": len(junior_bytes),
-                "entries": len(junior_words),
+                "entries": len(junior_rows),
+                "uniqueWords": len(review_words),
             },
         },
-        "matchedPdfEntries": matched_entries,
+        "layerCounts": {
+            "juniorBase": 1541,
+            "highIncremental": 2212,
+            "cet4Incremental": 1985,
+            "cet6Incremental": 1092,
+        },
+        "cumulativeCounts": {
+            "highStage": 3753,
+            "cet4Stage": 5738,
+            "cet6Stage": 6830,
+        },
+        "fourLayerTotal": 6830,
         "uniqueReviewWords": len(review_words),
         "groupedDuplicates": duplicates,
         "datasetSha256": dataset_hash,
@@ -898,10 +942,30 @@ def main() -> None:
     (ROOT / "index.html").write_text(
         render_html(
             review_words=review_words,
-            pdf_meta=pdf_meta,
-            junior_total=len(junior_words),
-            matched_entries=matched_entries,
+            pdf_meta={"title": "初中英语大纲词汇", "entries": len(junior_rows)},
+            junior_total=len(junior_rows),
+            matched_entries=len(junior_rows),
             dataset_hash=dataset_hash,
+            page_title="中考基础摸底",
+            page_kind="中考",
+            page_meta="1541 个唯一词 · 四层互斥累计的起点 · 点词立即保存",
+            rule_text="点一下 = 不熟/模糊，加入复习；再点取消",
+            grid_label="中考基础摸底列表",
+            search_placeholder="搜中考单词或词表行号",
+            number_label="中考编号",
+            export_header="word\tsource_numbers\tstatus",
+            export_status="uncertain",
+            export_prefix="junior_base_uncertain",
+            detail_paragraphs=[
+                "初中英语大纲词表共 1544 个词目，按固定归一化规则合并重复拼写后为 "
+                "1541 个唯一词。",
+                "四个互斥增量桶为中考基础 1541、高考增量 2212、四级增量 1985、"
+                "六级增量 1092；四层合计 6830。",
+                "累计覆盖：高考阶段 3753，四级阶段 5738，六级阶段 6830。",
+                "四级原书 5048、六级原表 5296 和高考未见于四级 646 都是来源或交叉视图，"
+                "不能再次加到 6830 上。",
+                "高亮只代表“不熟或模糊、加入后续复习”，不会修改原始词表。",
+            ],
         ),
         encoding="utf-8",
         newline="\n",
@@ -916,9 +980,7 @@ def main() -> None:
         json.dumps(
             {
                 "status": "OK",
-                "pdfEntries": len(pdf_rows),
-                "juniorEntries": len(junior_words),
-                "matchedPdfEntries": matched_entries,
+                "juniorEntries": len(junior_rows),
                 "uniqueReviewWords": len(review_words),
                 "duplicates": len(duplicates),
                 "datasetSha256": dataset_hash,

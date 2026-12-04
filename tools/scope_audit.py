@@ -27,6 +27,7 @@ CET6_SHA256 = "6e1aaceccd394dba98d8406fac131bb0f8dddc541b381d0830f5c2b3514b0ecd"
 CET6_EXPECTED_ENTRIES = 5301
 SCOPE_VERSION = "vocab-scope-20261205-v3"
 EXPECTED_COUNTS = {
+    "juniorBase": 1541,
     "cet4Unique": 5048,
     "juniorMatched": 1431,
     "highIncremental": 2212,
@@ -41,6 +42,10 @@ EXPECTED_COUNTS = {
     "cet6JuniorOverlap": 1305,
     "cet6UnionOverlap": 4204,
     "cet6Incremental": 1092,
+    "highStageCumulative": 3753,
+    "cet4StageCumulative": 5738,
+    "cet6StageCumulative": 6830,
+    "fourLayerTotal": 6830,
 }
 FORBIDDEN_MAIN_ENTRY_TOTALS = (2675, 2858)
 
@@ -54,6 +59,7 @@ class Scope:
     pdf_meta: dict
     cet6_rows: list[tuple[int, str]]
     cet6_meta: dict
+    junior_groups: collections.OrderedDict[str, dict]
     cet4_groups: collections.OrderedDict[str, dict]
     cet6_groups: collections.OrderedDict[str, dict]
     junior_set: set[str]
@@ -115,6 +121,7 @@ def load_scope() -> Scope:
         expected_total=CET6_EXPECTED_ENTRIES,
     )
 
+    junior_groups = make_groups(junior_rows, "J")
     cet4_groups = make_groups(cet4_rows, "C")
     cet6_groups = make_groups(cet6_rows, "6-")
     high_groups = make_groups(high_rows, "H")
@@ -157,6 +164,7 @@ def load_scope() -> Scope:
         pdf_meta=pdf_meta,
         cet6_rows=cet6_rows,
         cet6_meta=cet6_meta,
+        junior_groups=junior_groups,
         cet4_groups=cet4_groups,
         cet6_groups=cet6_groups,
         junior_set=junior_set,
@@ -187,7 +195,12 @@ def load_scope() -> Scope:
 def build_report(scope: Scope) -> dict:
     high_url = SOURCE_BASE + urllib.parse.quote(HIGH_SCHOOL_PATH)
     junior_workbook_url = SOURCE_BASE + urllib.parse.quote(JUNIOR_PATH)
+    junior_base = len(scope.junior_groups)
+    high_stage_cumulative = junior_base + len(scope.high_incremental)
+    cet4_stage_cumulative = high_stage_cumulative + len(scope.cet4_only)
+    cet6_stage_cumulative = cet4_stage_cumulative + len(scope.cet6_incremental)
     counts = {
+        "juniorBase": junior_base,
         "cet4Unique": len(scope.cet4_groups),
         "juniorMatched": len(scope.junior_matched),
         "highIncremental": len(scope.high_incremental),
@@ -202,6 +215,10 @@ def build_report(scope: Scope) -> dict:
         "cet6JuniorOverlap": len(scope.cet6_junior_overlap),
         "cet6UnionOverlap": len(scope.cet6_union_overlap),
         "cet6Incremental": len(scope.cet6_incremental),
+        "highStageCumulative": high_stage_cumulative,
+        "cet4StageCumulative": cet4_stage_cumulative,
+        "cet6StageCumulative": cet6_stage_cumulative,
+        "fourLayerTotal": cet6_stage_cumulative,
     }
     if counts != EXPECTED_COUNTS:
         raise ValueError(
@@ -218,6 +235,8 @@ def build_report(scope: Scope) -> dict:
             "CET6 source hash mismatch: "
             f"expected {CET6_SHA256}, got {scope.source_sha256['cet6Pdf']}"
         )
+    if scope.junior_set != set(scope.junior_groups):
+        raise ValueError("Junior base groups do not match the normalized junior set")
 
     return {
         "version": SCOPE_VERSION,

@@ -19,6 +19,7 @@ class ScopeAuditContractTest(unittest.TestCase):
     def test_fixed_counts_match_contract(self) -> None:
         self.assertEqual(
             {
+                "juniorBase": len(self.scope.junior_groups),
                 "cet4Unique": len(self.scope.cet4_groups),
                 "juniorMatched": len(self.scope.junior_matched),
                 "highIncremental": len(self.scope.high_incremental),
@@ -35,6 +36,27 @@ class ScopeAuditContractTest(unittest.TestCase):
                 "cet6JuniorOverlap": len(self.scope.cet6_junior_overlap),
                 "cet6UnionOverlap": len(self.scope.cet6_union_overlap),
                 "cet6Incremental": len(self.scope.cet6_incremental),
+                "highStageCumulative": (
+                    len(self.scope.junior_groups)
+                    + len(self.scope.high_incremental)
+                ),
+                "cet4StageCumulative": (
+                    len(self.scope.junior_groups)
+                    + len(self.scope.high_incremental)
+                    + len(self.scope.cet4_only)
+                ),
+                "cet6StageCumulative": (
+                    len(self.scope.junior_groups)
+                    + len(self.scope.high_incremental)
+                    + len(self.scope.cet4_only)
+                    + len(self.scope.cet6_incremental)
+                ),
+                "fourLayerTotal": (
+                    len(self.scope.junior_groups)
+                    + len(self.scope.high_incremental)
+                    + len(self.scope.cet4_only)
+                    + len(self.scope.cet6_incremental)
+                ),
             },
             EXPECTED_COUNTS,
         )
@@ -67,6 +89,20 @@ class ScopeAuditContractTest(unittest.TestCase):
             len(self.scope.cet6_union_overlap),
             len(self.scope.cet6_groups) - len(incremental),
         )
+
+    def test_four_layer_buckets_are_mutually_exclusive(self) -> None:
+        junior = set(self.scope.junior_groups)
+        high = set(self.scope.high_incremental)
+        cet4 = set(self.scope.cet4_only)
+        cet6 = set(self.scope.cet6_incremental)
+        self.assertEqual(len(junior), 1541)
+        self.assertFalse(junior & high)
+        self.assertFalse(junior & cet4)
+        self.assertFalse(junior & cet6)
+        self.assertFalse(high & cet4)
+        self.assertFalse(high & cet6)
+        self.assertFalse(cet4 & cet6)
+        self.assertEqual(len(junior | high | cet4 | cet6), 6830)
 
     def test_source_hashes_are_fixed(self) -> None:
         self.assertEqual(
