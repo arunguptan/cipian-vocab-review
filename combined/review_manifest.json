@@ -1,6 +1,6 @@
 {
   "version": "combined-review-20261204-v1",
-  "generatedAt": "2026-12-04T22:55:35+08:00",
+  "generatedAt": "2026-12-04T23:07:55+08:00",
   "sources": {
     "cet4Pdf": {
       "url": "https://static.beingfine.cn/pdf/bbdc_118518321_20261204170825.pdf",
@@ -33,7 +33,7 @@
     },
     "gaokaoUncertain": {
       "file": "gaokao_uncertain_2026-12-04.tsv",
-      "sha256": "032e5bef77c0288140cd583ba3189e4ac5c2f2c333ec3431aec270d61f01f948",
+      "sha256": "1b14b1d1ffbc71cf5bad3e2d492ff20fff9d4313bdcd016c6a8f978245c34b5d",
       "entries": 855
     }
   },

@@ -217,6 +217,7 @@ def main() -> None:
         dataset_hash=dataset_hash,
         dataset_version=DATASET_VERSION,
         page_title="四级 + 高考合并词汇",
+        page_kind="合并",
         page_meta=(
             f"{len(review_words)} 个唯一词 · 四级余量 {cet4_retained} · "
             f"高考新增 {uncertain_added} · 点词立即保存"

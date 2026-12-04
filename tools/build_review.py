@@ -21,6 +21,7 @@ JUNIOR_URL = (
     "sources/lilinji/%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87.xlsx"
 )
 DATASET_VERSION = "junior-review-20261204-v1"
+CIPIAN_HOME_URL = "https://emberbeacon60.github.io/cipian/#vocab"
 
 
 def normalize(word: str) -> str:
@@ -146,10 +147,11 @@ def render_html(
     dataset_hash: str,
     *,
     dataset_version: str = DATASET_VERSION,
-    page_title: str = "初中词剔除审查",
+    page_title: str = "中考词汇摸底",
+    page_kind: str = "中考",
     page_meta: str | None = None,
     rule_text: str = "点一下 = 稍生词，先别删；再点取消",
-    grid_label: str = "拟删除词列表",
+    grid_label: str = "中考词汇摸底列表",
     storage_namespace: str = "cipian-junior-review:",
     search_placeholder: str = "搜单词或 PDF 编号",
     number_label: str = "PDF 编号",
@@ -254,6 +256,52 @@ def render_html(
     button {{ -webkit-tap-highlight-color: transparent; }}
     .page-head {{
       padding: calc(12px + env(safe-area-inset-top)) 12px 7px;
+    }}
+    .context-row {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }}
+    .back-home {{
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 4px 9px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--filter-active);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }}
+    .back-home:focus-visible {{
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }}
+    .exam-badge {{
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }}
+    .exam-badge[data-exam="高考"] {{
+      color: #244b64;
+      background: #e2edf2;
+    }}
+    .exam-badge[data-exam="中考"] {{
+      color: #874b34;
+      background: #f4dfd5;
+    }}
+    .exam-badge[data-exam="合并"] {{
+      color: #45514d;
+      background: #e7ebe7;
     }}
     .head-row {{
       display: flex;
@@ -522,6 +570,10 @@ def render_html(
 </head>
 <body>
   <header class="page-head">
+    <div class="context-row">
+      <a class="back-home" href="{html.escape(CIPIAN_HOME_URL)}" aria-label="返回词篇词库">← 词篇</a>
+      <span class="exam-badge" data-exam="{html.escape(page_kind)}">{html.escape(page_kind)}词汇</span>
+    </div>
     <div class="head-row">
       <h1>{html.escape(page_title)}</h1>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">白底</button>

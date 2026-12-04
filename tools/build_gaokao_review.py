@@ -128,6 +128,7 @@ def main() -> None:
         dataset_hash=dataset_hash,
         dataset_version=DATASET_VERSION,
         page_title="高考词汇摸底",
+        page_kind="高考",
         page_meta=(
             f"{len(high_rows)} 个高考大纲词目 · 去掉初中重叠后 "
             f"{len(review_words)} 个 · 点词立即保存"
