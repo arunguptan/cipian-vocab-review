@@ -1,0 +1,52 @@
+{
+  "version": "junior-review-20261204-v1",
+  "generatedAt": "2026-12-04T22:55:14+08:00",
+  "sources": {
+    "pdf": {
+      "url": "https://static.beingfine.cn/pdf/bbdc_118518321_20261204170825.pdf",
+      "sha256": "122441523ecfd05868eeff62f299c91d44c19784451f148de2168d6c82c8531b",
+      "bytes": 12048516,
+      "title": "2026四级词汇闪过",
+      "author": "不背单词App https://bbdc.cn",
+      "pages": 253,
+      "entries": 5050
+    },
+    "juniorVocabulary": {
+      "url": "https://raw.githubusercontent.com/C3H3-AI/vocab-wordbank/main/sources/lilinji/%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87.xlsx",
+      "upstream": "https://github.com/lilinji/English",
+      "license": "CC BY-NC-SA 4.0",
+      "sha256": "51fa28d22d890429b91fd708bf74bb333301ca0dd88a7523447476f9a9a8988c",
+      "bytes": 122240,
+      "entries": 1544
+    }
+  },
+  "matchedPdfEntries": 1433,
+  "uniqueReviewWords": 1431,
+  "groupedDuplicates": [
+    {
+      "key": "may",
+      "display": "may / May",
+      "variants": [
+        "may",
+        "May"
+      ],
+      "numbers": [
+        1201,
+        1490
+      ]
+    },
+    {
+      "key": "march",
+      "display": "March / march",
+      "variants": [
+        "March",
+        "march"
+      ],
+      "numbers": [
+        2900,
+        4217
+      ]
+    }
+  ],
+  "datasetSha256": "5826b9b0b2883f01a3818e6c7584632aa086d1dd48446deed30dc58da4589641"
+}
