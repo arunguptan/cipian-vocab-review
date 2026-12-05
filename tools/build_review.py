@@ -21,7 +21,7 @@ JUNIOR_URL = (
     "sources/lilinji/%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E5%A4%A7%E7%BA%B2%E8%AF%8D%E6%B1%87.xlsx"
 )
 DATASET_VERSION = "junior-review-20261204-v1"
-CIPIAN_HOME_URL = "https://emberbeacon60.github.io/cipian/#vocab"
+CIPIAN_HOME_URL = "https://arunguptan.github.io/cipian/#vocab"
 
 
 def normalize(word: str) -> str:

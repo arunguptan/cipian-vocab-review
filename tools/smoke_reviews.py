@@ -18,6 +18,7 @@ PAGES = [
     ("cet4", "/cet4/", "四级增量摸底", 1985, "四级"),
     ("cet6", "/cet6/", "六级增量摸底", 1092, "六级"),
 ]
+EXPECTED_BACK_HREF = "https://arunguptan.github.io/cipian/#vocab"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -88,7 +89,7 @@ def main() -> int:
                     failures.append(f"{slug}: default theme={state['theme']}")
                 if state["overflow"] > 1:
                     failures.append(f"{slug}: horizontal overflow={state['overflow']}")
-                if not state["backHref"].endswith("/cipian/#vocab"):
+                if state["backHref"] != EXPECTED_BACK_HREF:
                     failures.append(f"{slug}: back href={state['backHref']}")
 
                 page.locator("#search").fill(state["firstKey"])

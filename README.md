@@ -20,7 +20,7 @@
 - 可筛选“全部 / 已高亮 / 未标记”
 - “导出高亮”生成 TSV
 - 默认白底黑字，可切换暖纸色
-- 顶部“← 词篇”返回 `https://<账号>.github.io/cipian/#vocab`
+- 顶部“← 词篇”返回 `https://arunguptan.github.io/cipian/#vocab`
 
 ## 固定数据口径
 

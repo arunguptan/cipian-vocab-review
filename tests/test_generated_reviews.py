@@ -32,7 +32,8 @@ class GeneratedReviewPagesTest(unittest.TestCase):
         self.assertIn(f"<title>{title}</title>", html)
         self.assertIn(f'data-exam="{badge}"', html)
         self.assertIn(f"<h1>{title}</h1>", html)
-        self.assertIn('href="https://emberbeacon60.github.io/cipian/#vocab"', html)
+        self.assertIn('href="https://arunguptan.github.io/cipian/#vocab"', html)
+        self.assertNotIn('emberbeacon60.github.io', html)
         self.assertIn(f'"{storage_prefix}" + DATASET_VERSION', html)
         self.assertEqual(len({word["key"] for word in words}), count)
 
