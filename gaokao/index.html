@@ -9,6 +9,10 @@
   <title>高考增量摸底</title>
   <script>
     (() => {
+      document.documentElement.classList.toggle(
+        "is-embedded",
+        new URLSearchParams(location.search).get("embed") === "1"
+      );
       try {
         const saved = localStorage.getItem("cipian-review-theme");
         const theme = saved === "warm" ? "warm" : "mono";
@@ -102,6 +106,11 @@
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
+    html.is-embedded .back-home { display: none; }
+    html.is-embedded .context-row {
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
     .exam-badge {
       display: inline-flex;
       align-items: center;
@@ -127,6 +136,10 @@
     .exam-badge[data-exam="四级"] {
       color: #4f5638;
       background: #eef0df;
+    }
+    .exam-badge[data-exam="六级"] {
+      color: #315b57;
+      background: #e1efec;
     }
     .exam-badge[data-exam="高考未见于四级"] {
       color: #5d3b62;
@@ -442,7 +455,7 @@
       <p>高亮只代表“不熟或模糊、加入后续复习”，不会修改原始词表。</p>
     <p>
       数据版本：gaokao-review-20261204-v1<br>
-      生成时间：2026-12-04T23:57:22+08:00<br>
+      生成时间：2026-12-05T14:51:37+08:00<br>
       数据 SHA-256：d06813352041ae3b4d98c3a30d20980f5000e7b8e3bba31e12168f7d1cf2df97
     </p>
   </details>

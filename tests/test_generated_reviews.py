@@ -105,6 +105,21 @@ class GeneratedReviewPagesTest(unittest.TestCase):
         self.assertFalse((ROOT / "combined" / "index.html").exists())
         self.assertFalse((ROOT / "gaokao-missing-cet4" / "index.html").exists())
 
+    def test_pages_support_embedded_pwa_mode(self) -> None:
+        for page in (
+            "index.html",
+            "gaokao/index.html",
+            "cet4/index.html",
+            "cet6/index.html",
+        ):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn(
+                'new URLSearchParams(location.search).get("embed") === "1"',
+                html,
+                page,
+            )
+            self.assertIn('html.is-embedded .back-home', html, page)
+
     def test_manifests_match_page_counts(self) -> None:
         manifests = {
             "index.html": ROOT / "review_manifest.json",

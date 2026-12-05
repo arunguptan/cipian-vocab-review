@@ -21,6 +21,7 @@
 - “导出高亮”生成 TSV
 - 默认白底黑字，可切换暖纸色
 - 顶部“← 词篇”返回 `https://arunguptan.github.io/cipian/#vocab`
+- 以 `?embed=1` 打开时隐藏独立返回按钮，供词篇应用内嵌
 
 ## 固定数据口径
 

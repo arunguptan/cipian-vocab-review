@@ -233,6 +233,10 @@ def render_html(
   <title>{html.escape(page_title)}</title>
   <script>
     (() => {{
+      document.documentElement.classList.toggle(
+        "is-embedded",
+        new URLSearchParams(location.search).get("embed") === "1"
+      );
       try {{
         const saved = localStorage.getItem("cipian-review-theme");
         const theme = saved === "warm" ? "warm" : "mono";
@@ -325,6 +329,11 @@ def render_html(
     .back-home:focus-visible {{
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }}
+    html.is-embedded .back-home {{ display: none; }}
+    html.is-embedded .context-row {{
+      justify-content: flex-end;
+      margin-bottom: 4px;
     }}
     .exam-badge {{
       display: inline-flex;

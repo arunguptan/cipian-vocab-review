@@ -9,6 +9,10 @@
   <title>四级增量摸底</title>
   <script>
     (() => {
+      document.documentElement.classList.toggle(
+        "is-embedded",
+        new URLSearchParams(location.search).get("embed") === "1"
+      );
       try {
         const saved = localStorage.getItem("cipian-review-theme");
         const theme = saved === "warm" ? "warm" : "mono";
@@ -101,6 +105,11 @@
     .back-home:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+    html.is-embedded .back-home { display: none; }
+    html.is-embedded .context-row {
+      justify-content: flex-end;
+      margin-bottom: 4px;
     }
     .exam-badge {
       display: inline-flex;
@@ -450,7 +459,7 @@
       <p>高亮只代表“不熟或模糊、加入后续复习”，不会修改原始 PDF 或 XLSX。</p>
     <p>
       数据版本：cet4-incremental-review-20261204-v1<br>
-      生成时间：2026-12-05T01:36:00+08:00<br>
+      生成时间：2026-12-05T14:52:04+08:00<br>
       数据 SHA-256：7b0712a3902bb22299fa0b97e223786097d2c735277ba1f1d80d59605a3f4bfc
     </p>
   </details>
